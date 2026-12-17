@@ -1248,3 +1248,15 @@ main#top, .site-footer { position: relative; z-index: 1; }
      75% { rotate: y 286deg; }
      100% { rotate: y 342deg; }
 }
+
+/* Keep the photo eye facing the viewer instead of flashing edge-on. */
+#depth-feather-field .depth-feather {
+     animation-duration: var(--fall-duration, 52s), var(--sway-duration, 4.6s), 16s !important;
+}
+@keyframes depthTurnY {
+     0% { rotate: y -12deg; }
+     25% { rotate: y 0deg; }
+     50% { rotate: y 12deg; }
+     75% { rotate: y 0deg; }
+     100% { rotate: y -12deg; }
+}
