@@ -1286,6 +1286,15 @@ main section > *,
   }
 }
 
+/* On a wide screen the copy sits in a 980px column with the rails either
+   side, so the same quieting follows the column instead of the viewport. */
+@media (min-width: 721px) {
+  #depth-feather-field {
+    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(50% - 610px), rgba(0, 0, 0, .5) calc(50% - 520px), rgba(0, 0, 0, .32) calc(50% - 450px), rgba(0, 0, 0, .32) calc(50% + 450px), rgba(0, 0, 0, .5) calc(50% + 520px), #000 calc(50% + 610px), #000 100%);
+    mask-image: linear-gradient(90deg, #000 0, #000 calc(50% - 610px), rgba(0, 0, 0, .5) calc(50% - 520px), rgba(0, 0, 0, .32) calc(50% - 450px), rgba(0, 0, 0, .32) calc(50% + 450px), rgba(0, 0, 0, .5) calc(50% + 520px), #000 calc(50% + 610px), #000 100%);
+  }
+}
+
 /* Six of the feathers loop through the hero view, so the effect is obvious
    on open and shows several depths at once. The rest fall the whole page. */
 #depth-feather-field .depth-feather.hero-depth {
