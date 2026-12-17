@@ -284,7 +284,6 @@
             if (!field || field.getAttribute('data-density-ready') === 'true') { return; }
             var originals = [].slice.call(field.querySelectorAll('.depth-feather'));
             if (!originals.length) { return; }
-            field.setAttribute('data-density-ready', 'true');
             var feathers = originals.slice();
             originals.forEach(function (feather) { feathers.push(feather.cloneNode(true)); });
             var count = feathers.length;
@@ -294,7 +293,12 @@
             var maxSize = mobile ? 160 : 240;
             var minLeft = 12;
             var maxLeft = Math.max(minLeft, pageWidth - maxSize - 12);
-            var logo = documen
+            var logo = document.querySelector('.hero .lockup-logo');
+            if (!logo) { return; }
+            var rect = logo.getBoundingClientRect();
+            var sourceX = (window.scrollX || 0) + rect.left + rect.width * 0.16;
+            var sourceY = (window.scrollY || 0) + rect.top + rect.height * 0.50;
+            function px(value) { return value.toFixed(1) + 'px'; }
             feathers.forEach(function (feather, i) {
                      var size = mobile ? 120 + (i % 5) * 10 : 180 + (i % 5) * 12;
                      var img = feather.querySelector('.feather-img');
@@ -324,6 +328,7 @@
                      [].slice.call(feather.querySelectorAll('img')).forEach(function (image) { image.loading = 'eager'; });
                      if (feather.parentNode !== field) { field.appendChild(feather); }
             });
+            field.setAttribute('data-density-ready', 'true');
      }
      window.setTimeout(densifyDepthFall, 1100);
 })();
