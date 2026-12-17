@@ -299,15 +299,20 @@
           f.style.setProperty('--hero-b', px(heroH * 0.36));
           f.style.setProperty('--hero-c', px(heroH * 0.58));
           f.style.setProperty('--hero-end', px(heroH + 150));
-          f.style.setProperty('--fall-duration', (28 + i * 1.8).toFixed(1) + 's');
-          f.style.setProperty('--fall-delay', '-' + (i * 4.4).toFixed(1) + 's');
+          /* its own cycle, and a phase of exactly i/HERO_COUNT, so the six
+             stay evenly spread through the hero however long the page runs */
+          var heroT = 34 + i * 1.7;
+          f.style.setProperty('--fall-duration', heroT.toFixed(2) + 's');
+          f.style.setProperty('--fall-delay', '-' + (heroT * i / HERO_COUNT).toFixed(2) + 's');
         } else {
           var n = i - HERO_COUNT;
           var lane = PAGE_LANES[n % PAGE_LANES.length];
           endLeft = Math.round(margin + lane * (maxLeft - margin));
-          var fall = 46 + (i % 5) * 4;
-          f.style.setProperty('--fall-duration', fall + 's');
-          f.style.setProperty('--fall-delay', '-' + (n * fall / (TOTAL - HERO_COUNT)).toFixed(2) + 's');
+          /* a different cycle length for each of the twenty, phased n/20 of
+             the way through its own cycle: no two ever wrap on the same beat */
+          var fall = 46 + n * 1.7;
+          f.style.setProperty('--fall-duration', fall.toFixed(2) + 's');
+          f.style.setProperty('--fall-delay', '-' + (fall * n / (TOTAL - HERO_COUNT)).toFixed(2) + 's');
         }
 
         f.style.setProperty('--depth-size', size + 'px');
@@ -317,9 +322,9 @@
         (isHero ? HERO_FAN : FAN).forEach(function (k, n) {
           f.style.setProperty('--fall-fan-' + (n + 1), px(startLeft + (endLeft - startLeft) * k));
         });
-        f.style.setProperty('--sway-duration', (3.8 + (i % 6) * 0.45).toFixed(2) + 's');
+        f.style.setProperty('--sway-duration', (3.8 + i * 0.31).toFixed(2) + 's');
         f.style.setProperty('--sway-delay', '-' + ((i * 1.61) % 5).toFixed(2) + 's');
-        f.style.setProperty('--turn-duration', (8.5 + (i % 5) * 1.1).toFixed(2) + 's');
+        f.style.setProperty('--turn-duration', (8.5 + i * 0.53).toFixed(2) + 's');
         f.style.setProperty('--turn-delay', '-' + ((i * 2.37) % 9).toFixed(2) + 's');
       });
     }
