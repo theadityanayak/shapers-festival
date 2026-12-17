@@ -104,6 +104,44 @@
     var height = 0;
     var tailX = 0;
     var frameQueued = false;
+    var countdown = document.querySelector('.event-countdown');
+    var baseOpacity = parseFloat(getComputedStyle(field).getPropertyValue('--preview-feather-opacity'));
+    if (!isFinite(baseOpacity)) baseOpacity = 0.5;
+    var countdownClearance = 20;
+    var countdownFadeDistance = 80;
+
+    function applyCountdownClearance() {
+      if (!countdown) return;
+      var countdownRect = countdown.getBoundingClientRect();
+      if (countdownRect.width <= 0 || countdownRect.height <= 0) return;
+      var zone = {
+        left: countdownRect.left - countdownClearance,
+        right: countdownRect.right + countdownClearance,
+        top: countdownRect.top - countdownClearance,
+        bottom: countdownRect.bottom + countdownClearance
+      };
+      var updates = [];
+      feathers.forEach(function (feather) {
+        var rect = feather.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return;
+        var gapX = Math.max(zone.left - rect.right, rect.left - zone.right, 0);
+        var gapY = Math.max(zone.top - rect.bottom, rect.top - zone.bottom, 0);
+        var distance = Math.sqrt(gapX * gapX + gapY * gapY);
+        var t = clamp(distance / countdownFadeDistance, 0, 1);
+        var smooth = t * t * (3 - 2 * t);
+        updates.push({ feather: feather, opacity: (baseOpacity * smooth).toFixed(3) });
+      });
+      updates.forEach(function (update) {
+        if (update.feather.style.getPropertyValue('opacity') !== update.opacity || update.feather.style.getPropertyPriority('opacity') !== 'important') {
+          update.feather.style.setProperty('opacity', update.opacity, 'important');
+        }
+      });
+    }
+
+    function frameCountdownClearance() {
+      applyCountdownClearance();
+      window.requestAnimationFrame(frameCountdownClearance);
+    }
 
     function place() {
       mobile = window.innerWidth <= 720;
@@ -173,10 +211,12 @@
     function schedulePlace() {
       if (frameQueued) return;
       frameQueued = true;
-      window.requestAnimationFrame(function () { frameQueued = false; place(); });
+      window.requestAnimationFrame(function () { frameQueued = false; place(); applyCountdownClearance(); });
     }
 
     place();
+    applyCountdownClearance();
+    window.requestAnimationFrame(frameCountdownClearance);
     window.addEventListener('load', schedulePlace, {passive:true});
     window.addEventListener('resize', schedulePlace, {passive:true});
     window.addEventListener('scroll', schedulePlace, {passive:true});
