@@ -634,7 +634,7 @@ main#top, .site-footer { position: relative; z-index: 1; }
      transform: translate(-50%, -50%) !important; transition: none !important;
 }
 @media (prefers-reduced-motion: reduce) {
-     #depth-feather-field { display: none !important; }
+     #depth-feather-field { display: block !important; }
 }
 .form-status:empty { display: none; }
 .form-status a { color: var(--head); }
