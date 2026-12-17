@@ -1097,3 +1097,34 @@ img.feather-photo {
   from { translate: 0 -13px; }
   to { translate: 0 15px; }
 }
+
+/* Continuous phone fall: each absolute feather crosses its section and wraps unseen. */
+@media (max-width: 720px) {
+     .js .feather {
+            animation-name: featherFall;
+            animation-duration: 34s;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+            animation-direction: normal;
+            animation-delay: -7s;
+     }
+     .js .hero .fall:not(.fall-front) .feather:nth-child(1) { animation-duration: 30s; animation-delay: -4s; }
+     .js .hero .fall:not(.fall-front) .feather:nth-child(2) { animation-duration: 32s; animation-delay: -11s; }
+     .js .hero .fall:not(.fall-front) .feather:nth-child(3) { animation-duration: 34s; animation-delay: -19s; }
+     .js .hero .fall:not(.fall-front) .feather:nth-child(4) { animation-duration: 36s; animation-delay: -27s; }
+     .js .hero .fall-front .feather:nth-child(1) { animation-duration: 33s; animation-delay: -8s; }
+     .js #who .fall .feather:nth-child(1) { animation-duration: 15s; animation-delay: -2s; }.js #who .fall .feather:nth-child(2) { animation-duration: 17s; animation-delay: -10s; }
+   .js #festival .fall .feather:nth-child(1) { animation-duration: 16s; animation-delay: -6s; }
+   .js #projects .fall:not(.fall-front) .feather:nth-child(1) { animation-duration: 39s; animation-delay: -5s; }.js #projects .fall:not(.fall-front) .feather:nth-child(2) { animation-duration: 43s; animation-delay: -23s; }
+   .js #projects .fall-front .feather:nth-child(1) { animation-duration: 47s; animation-delay: -36s; }
+   .js #day .fall .feather:nth-child(1) { animation-duration: 15.5s; animation-delay: -6.5s; }
+   .js #day .fall .feather:nth-child(2) { animation-duration: 18s; animation-delay: -13s; }
+}
+
+@keyframes featherFall {
+   0% { top: -70px; translate: -6px 0; rotate: -4deg; }
+   25% { translate: 8px 0; rotate: 3deg; }
+   50% { translate: -7px 0; rotate: -3deg; }
+   75% { translate: 6px 0; rotate: 4deg; }
+   100% { top: calc(100% + 70px); translate: -6px 0; rotate: -4deg; }
+}
