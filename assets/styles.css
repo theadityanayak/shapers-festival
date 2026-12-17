@@ -1178,3 +1178,48 @@ img.feather-photo {
      75% { rotate: y 300deg; }
      100% { rotate: y 346deg; }
 }
+
+/* One page-height depth stream, fed by the hero's photo-bearing feathers. */
+.fall .feather { animation: none !important; }
+#depth-feather-field { position: absolute; top: 0; left: 0; overflow: hidden; pointer-events: none; z-index: 0; perspective: 950px; }
+main#top, .site-footer { position: relative; z-index: 1; }
+#depth-feather-field .depth-feather {
+     position: absolute; top: var(--fall-start-y); left: var(--fall-start-left);
+     display: block; width: var(--depth-size, 150px); max-width: none;
+     transform: rotate(var(--rot, 0deg)) !important; transform-origin: 50% 50%;
+     animation-name: depthFall, depthSway, depthTurnY;
+     animation-duration: var(--fall-duration, 52s), var(--sway-duration, 4.6s), var(--turn-duration, 9s);
+     animation-delay: var(--fall-delay, 0s), var(--sway-delay, 0s), var(--turn-delay, 0s);
+     animation-timing-function: ease-in-out, ease-in-out, linear;
+     animation-iteration-count: infinite; will-change: top, left, scale, filter, translate, rotate;
+}
+#depth-feather-field .depth-feather.bg { z-index: 1; }
+#depth-feather-field .depth-feather.mid { z-index: 2; }
+#depth-feather-field .depth-feather.fg { z-index: 3; }
+#depth-feather-field .feather-img { filter: drop-shadow(0 8px 14px rgba(0, 53, 122, 0.18)); }
+#depth-feather-field .feather-photo {
+     clip-path: circle(50% at 50% 50%) !important;
+     transform: translate(-50%, -50%) !important; transition: none !important;
+}
+@keyframes depthFall {
+     0% { top: var(--fall-start-y); left: var(--fall-start-left); scale: .14; opacity: .20; filter: blur(4px); }
+     18% { top: 18%; left: var(--fall-fan-1); scale: .28; opacity: .36; filter: blur(3px); }
+     40% { top: 40%; left: var(--fall-fan-2); scale: .48; opacity: .56; filter: blur(1.9px); }
+     65% { top: 65%; left: var(--fall-fan-3); scale: .76; opacity: .78; filter: blur(.8px); }
+     84% { top: 84%; left: var(--fall-fan-4); scale: 1; opacity: .95; filter: blur(.15px); }
+     100% { top: calc(100% + 180px); left: var(--fall-target-left); scale: 1; opacity: 1; filter: blur(0); }
+}
+@keyframes depthSway {
+     0% { translate: -28px 0; }
+     22% { translate: 24px 0; }
+     48% { translate: 36px 0; }
+     72% { translate: -32px 0; }
+     100% { translate: 28px 0; }
+}
+@keyframes depthTurnY {
+     0% { rotate: y -18deg; }
+     25% { rotate: y 72deg; }
+     50% { rotate: y 180deg; }
+     75% { rotate: y 286deg; }
+     100% { rotate: y 342deg; }
+}
