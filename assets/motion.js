@@ -207,3 +207,71 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', function () { measure(); onScroll(); });
 })();
+
+(function () {
+     'use strict';
+     function startDepthFall() {
+            if (document.getElementById('depth-feather-field')) { return; }
+            var logo = document.querySelector('.hero .lockup-logo');
+            var feathers = [].slice.call(document.querySelectorAll('.fall .feather'));
+            if (!logo || !feathers.length) { return; }
+            var doc = document.documentElement;
+            var mobile = window.innerWidth <= 720;
+            var pageWidth = doc.clientWidth || window.innerWidth;
+            var pageHeight = Math.max(doc.scrollHeight, document.body.scrollHeight);
+            var maxSize = mobile ? 160 : 240;
+            var minLeft = 12;
+            var maxLeft = Math.max(minLeft, pageWidth - maxSize - 12);
+            var field = document.createElement('div');
+            field.id = 'depth-feather-field';
+            field.className = 'depth-feather-field';
+            field.setAttribute('aria-hidden', 'true');
+            field.style.width = pageWidth + 'px';
+            field.style.height = pageHeight + 'px';
+            document.body.insertBefore(field, document.querySelector('main') || null);
+            var r = logo.getBoundingClientRect();
+            var sourceX = (window.scrollX || 0) + r.left + r.width * 0.16;
+            var sourceY = (window.scrollY || 0) + r.top + r.height * 0.50;
+            var count = feathers.length;
+            function px(value) { return value.toFixed(1) + 'px'; }
+            feathers.forEach(function (f, i) {
+                     var size = mobile ? 120 + (i % 5) * 10 : 180 + (i % 5) * 12;
+                     var img = f.querySelector('.feather-img');
+                     var ratio = img && img.naturalWidth ? img.naturalHeight / img.naturalWidth : 1;
+                     var startLeft = sourceX - size / 2;
+                     var startTop = sourceY - (size * ratio) / 2;
+                     var lane = ((i * 7) % count) / Math.max(1, count - 1);
+                     var endLeft = minLeft + lane * (maxLeft - minLeft);
+                     var spanX = endLeft - startLeft;
+                     f.classList.add('depth-feather', 'eye-in');
+                     f.style.setProperty('--depth-size', size + 'px');
+                     f.style.setProperty('--fall-start-left', px(startLeft));
+                     f.style.setProperty('--fall-start-y', px(startTop));
+                     f.style.setProperty('--fall-fan-1', px(startLeft + spanX * 0.22));
+                     f.style.setProperty('--fall-fan-2', px(startLeft + spanX * 0.45));
+                     f.style.setProperty('--fall-fan-3', px(startLeft + spanX * 0.70));
+                     f.style.setProperty('--fall-fan-4', px(startLeft + spanX * 0.90));
+                     f.style.setProperty('--fall-target-left', px(endLeft));
+                     var fall = 46 + (i % 5) * 4;
+                     var sway = 3.8 + (i % 6) * 0.45;
+                     var turn = 8.5 + (i % 5) * 1.1;
+                     f.style.setProperty('--fall-duration', fall + 's');
+                     f.style.setProperty('--fall-delay', '-' + (i * fall / count).toFixed(2) + 's');
+                     f.style.setProperty('--sway-duration', sway.toFixed(2) + 's');
+                     f.style.setProperty('--sway-delay', '-' + ((i * 1.61) % sway).toFixed(2) + 's');
+                     f.style.setProperty('--turn-duration', turn.toFixed(2) + 's');
+                     f.style.setProperty('--turn-delay', '-' + ((i * 2.37) % turn).toFixed(2) + 's');
+                     [].slice.call(f.querySelectorAll('img')).forEach(function (image) { image.loading = 'eager'; });
+                     field.appendChild(f);
+            });
+            [].slice.call(document.querySelectorAll('.fall')).forEach(function (fallLayer) { fallLayer.remove(); });
+            function resizeDepthField() {
+                     field.style.width = (doc.clientWidth || window.innerWidth) + 'px';
+                     field.style.height = Math.max(doc.scrollHeight, document.body.scrollHeight) + 'px';
+            }
+            window.addEventListener('resize', resizeDepthField, { passive: true });
+            field.classList.add('ready');
+     }
+     var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+     window.setTimeout(startDepthFall, reducedMotion ? 0 : 850);
+})();
