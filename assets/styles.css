@@ -686,12 +686,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 @media (max-width: 720px) {
-  :root { --rail: 0px; }
+  :root { --rail: 0px; --m-rail: 40px; }
 
+  /* one even gutter on both sides, so every block sits centred */
   .wrap {
     width: 100%;
-    padding-left: 56px;
-    padding-right: 18px;
+    padding-left: var(--m-rail);
+    padding-right: var(--m-rail);
   }
   .header-inner {
     width: 100%;
@@ -700,18 +701,38 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   }
   .brand-logo { height: 34px; }
 
+  /* feathers sit inside the side gutter, fully on screen */
   .fall { left: 0; width: 100%; }
   .feather {
-    left: var(--m-left, 2px);
+    left: clamp(3px, var(--m-left, 3px), 9px);
     top: var(--m-top, 2%);
-    width: var(--m-size, 28px);
+    width: min(var(--m-size, 28px), 32px);
   }
+  /* the front feather kept the desktop width rule, which works out to
+     min(--size, rail * 0.98) = 0px once the rail collapses at this width,
+     so the biggest feather was rendering at zero width */
+  .feather.fg { width: min(var(--m-size, 28px), 32px); }
   .feather.fg .feather-img { filter: blur(0.8px) drop-shadow(0 8px 12px rgba(0, 53, 122, 0.2)); }
+
+  /* hero: centred lockup, centred copy, even rhythm */
+  .hero-copy { text-align: center; }
+  .hero-copy .lockup {
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+  .hero-copy .lockup-logo { width: min(100%, 300px); }
+  .hero-tagline { margin-inline: auto; }
+  .hero-copy .hero-tagline .line { display: block; margin-right: 0; }
+  .hero-sub { margin-inline: auto; margin-top: 16px; }
+  .hero-actions { justify-content: center; margin-top: 22px; }
+  .hero-actions .btn { width: auto; padding-inline: 30px; }
+  .hero-art { margin-inline: auto; margin-top: 26px; }
+  .facts { margin-top: 28px; }
 
   .lockup-logo { height: 54px; }
   .lockup-year { font-size: 1.6rem; }
   .hero-line { font-size: clamp(1.8rem, 8.4vw, 2.4rem); max-width: none; }
-  .hero-actions .btn { width: 100%; }
   .statement { font-size: clamp(1.16rem, 4.6vw, 1.4rem); }
   .audience { grid-template-columns: 1fr; }
   .rsvp-card { padding: 20px 16px; border-radius: 16px; }
@@ -1055,4 +1076,25 @@ img.feather-photo {
   .project:hover { transform: none; }
   .project:hover .pnum { transform: none; }
   .progress { display: none; }
+}
+
+/* ============================================================
+   MOTION on phones
+   At phone size the feathers are 22-32px wide, so the 6px desktop
+   ambient drift is invisible. They get a longer, slower travel of
+   their own here, and the scroll parallax is scaled up in motion.js.
+   ============================================================ */
+
+@media (max-width: 720px) {
+  .js .feather {
+    animation-name: featherFall;
+    animation-duration: 15s;
+  }
+  .js .feather:nth-child(2n) { animation-duration: 19s; animation-delay: -5s; }
+  .js .feather:nth-child(3n) { animation-duration: 24s; animation-delay: -11s; }
+}
+
+@keyframes featherFall {
+  from { translate: 0 -13px; }
+  to { translate: 0 15px; }
 }

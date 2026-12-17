@@ -155,7 +155,10 @@
   if (!('requestAnimationFrame' in window)) { return; }
 
   /* ---------- scroll: parallax, map drift, progress bar ---------- */
-  var AMPLITUDE = { fg: 34, mid: 16, bg: 6 };
+  /* the feathers are a third of their desktop size on a phone, so the same
+     travel would read as no movement at all */
+  var narrow = window.innerWidth <= 720;
+  var AMPLITUDE = narrow ? { fg: 52, mid: 30, bg: 14 } : { fg: 34, mid: 16, bg: 6 };
   var map = document.querySelector('.hero-art img');
   var bar = document.querySelector('.progress span');
 
