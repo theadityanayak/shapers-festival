@@ -1001,9 +1001,9 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
         var right = clamp(line.right + xPad, 0, width);
         var bottom = clamp(line.bottom + yPad, 0, height);
         if (right <= left || bottom <= top) return;
-        holes.push('<rect x="' + left.toFixed(1) + '" y="' + top.toFixed(1) + '" width="' + (right - left).toFixed(1) + '" height="' + (bottom - top).toFixed(1) + '" fill="white" fill-opacity="0"/>');
+        holes.push('M' + left.toFixed(1) + ' ' + top.toFixed(1) + ' H' + right.toFixed(1) + ' V' + bottom.toFixed(1) + ' H' + left.toFixed(1) + ' Z');
       });
-      var maskSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="' + height + '" viewBox="0 0 ' + width + ' ' + height + '"><rect width="' + width + '" height="' + height + '" fill="white"/>' + holes.join('') + '</svg>';
+      var maskSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="' + height + '" viewBox="0 0 ' + width + ' ' + height + '"><path fill="white" fill-rule="evenodd" d="M0 0H' + width + 'V' + height + 'H0Z ' + holes.join(' ') + '"/></svg>';
       var nextMaskUrl = URL.createObjectURL(new Blob([maskSvg], {type:'image/svg+xml'}));
       field.style.webkitMaskImage = 'url("' + nextMaskUrl + '")';
       field.style.maskImage = 'url("' + nextMaskUrl + '")';
@@ -1383,4 +1383,4 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
 })();
 </script>
 </body>
-  </html>
+    </html>
