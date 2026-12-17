@@ -19,14 +19,15 @@
 <link rel="preload" href="assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/styles.css?v=24">
+<link rel="stylesheet" href="assets/styles.css?v=25">
 <style>
-.event-countdown { margin-top: clamp(18px, 2.2vw, 26px); color: var(--deep); }
-.event-countdown-label { margin: 0 0 8px; color: var(--red); font-family: var(--head-font); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; }
-.event-countdown-values { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px clamp(12px, 1.8vw, 22px); color: var(--deep); font-family: var(--display); font-size: clamp(1.05rem, 0.85rem + 1.2vw, 1.55rem); line-height: 1.1; text-transform: uppercase; }
+.event-countdown { position: relative; isolation: isolate; margin-top: clamp(18px, 2.2vw, 26px); padding: 12px 0; color: #fff; }
+.event-countdown::before { content: ""; position: absolute; z-index: -1; inset: -8px -20px; background: linear-gradient(90deg, rgba(0, 53, 122, 0.82), rgba(0, 53, 122, 0.96) 18%, rgba(0, 53, 122, 0.96) 82%, rgba(0, 53, 122, 0.82)); }
+.event-countdown-label { margin: 0 0 8px; color: #fff; font-family: var(--head-font); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; }
+.event-countdown-values { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px clamp(12px, 1.8vw, 22px); color: #fff; font-family: var(--display); font-size: clamp(1.05rem, 0.85rem + 1.2vw, 1.55rem); line-height: 1.1; text-transform: uppercase; }
 .countdown-part { display: inline-flex; align-items: baseline; gap: 4px; }
-.countdown-part strong { color: var(--head); font-size: 1.35em; font-weight: 400; }
-.countdown-part span { font-family: var(--head-font); font-size: 0.62em; font-weight: 600; letter-spacing: 0.08em; }
+.countdown-part strong { color: #fff; font-size: 1.35em; font-weight: 400; }
+.countdown-part span { color: #fff; font-family: var(--head-font); font-size: 0.62em; font-weight: 600; letter-spacing: 0.08em; }
 .event-countdown.is-today .event-countdown-values { display: block; font-family: var(--head-font); font-size: 1.05rem; font-weight: 700; text-transform: none; }
 .venue-map { margin-top: clamp(18px, 2.5vw, 28px); }
 .venue-map-frame { display: block; width: 100%; height: clamp(250px, 38vw, 390px); border: 0; border-radius: 14px; background: #e8eff3; box-shadow: 0 10px 24px rgba(0, 53, 122, 0.12); }
@@ -365,8 +366,8 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
         <div class="fact"><dt>Entry</dt><dd>Free</dd></div>
       </dl>
       <div class="venue-map">
-        <iframe class="venue-map-frame" title="Google map showing Govt ITI Bhubaneswar" src="https://maps.google.com/maps?q=Govt+ITI+Bhubaneswar&amp;output=embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        <p class="venue-map-directions"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Govt+ITI+Bhubaneswar" target="_blank" rel="noopener noreferrer">Get directions</a></p>
+        <iframe class="venue-map-frame" title="Google map showing Govt ITI Bhubaneswar" src="https://maps.google.com/maps?q=20.2727165%2C85.8214003&amp;output=embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <p class="venue-map-directions"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=20.2727165%2C85.8214003" target="_blank" rel="noopener noreferrer">Get directions</a></p>
       </div>
     </div>
   </section>
@@ -617,8 +618,8 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
   </div>
 </footer>
 
-<script src="assets/motion.js?v=24"></script>
-<script src="assets/rsvp.js?v=24"></script>
+<script src="assets/motion.js?v=25"></script>
+<script src="assets/rsvp.js?v=25"></script>
 <div class="project-gallery-lightbox" id="project-gallery" aria-hidden="true" hidden>
   <div class="project-gallery-scrim" data-gallery-close></div>
   <section class="project-gallery-dialog" role="dialog" aria-modal="true" aria-labelledby="project-gallery-title" tabindex="-1">
