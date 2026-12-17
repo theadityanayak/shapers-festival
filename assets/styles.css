@@ -895,16 +895,39 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   border: 0;
 }
 
+.hero-copy { container-type: inline-size; }
 .hero-copy .lockup {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: clamp(6px, 0.9vw, 12px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  justify-items: stretch;
+  width: 100%;
+  gap: clamp(24px, 3.2cqw, 40px);
   margin-bottom: clamp(14px, 2vw, 22px);
 }
-.hero-copy .lockup-logo { height: auto; width: min(100%, 620px); }
+.hero-copy .lockup-logo { height: auto; width: 100%; min-width: 0; max-width: 620px; }
 .hero-copy .lockup-year {
-  font-size: clamp(1.5rem, 3.4vw, 2.9rem);
-  letter-spacing: 0.07em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(4.8rem, 18cqw, 10rem);
+  line-height: 0.72;
+  letter-spacing: 0.02em;
+  color: var(--logo);
+  white-space: nowrap;
+}
+.hero-copy .lockup-year span { display: block; }
+
+@media (max-width: 720px) {
+  .hero-copy .lockup {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+  .hero-copy .lockup-logo { width: min(100%, 300px); }
+  .hero-copy .lockup-year { font-size: 4.8rem; }
 }
 
 .hero-tagline {
