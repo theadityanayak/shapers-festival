@@ -19,16 +19,19 @@
 <link rel="preload" href="assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/styles.css?v=28">
+<link rel="stylesheet" href="assets/styles.css?v=29">
 <style>
 .event-countdown { position: relative; margin-top: clamp(18px, 2.2vw, 26px); padding: 12px 0; color: var(--body); }
 .event-countdown-label { margin: 0 0 8px; color: var(--red); font-family: var(--head-font); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; font-variant: small-caps; }
 .event-countdown-values { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px clamp(18px, 3vw, 32px); color: var(--body); font-family: var(--display); font-size: clamp(1.05rem, 0.85rem + 1.2vw, 1.55rem); line-height: 1.1; text-transform: uppercase; }
-.countdown-part { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.countdown-part { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
 .countdown-part strong { color: var(--body); font-size: 1.35em; font-weight: 400; }
 .countdown-part span { color: var(--body); font-family: var(--head-font); font-size: 0.62em; font-weight: 600; letter-spacing: 0.08em; font-variant: small-caps; }
 .event-countdown.is-today .event-countdown-values { display: block; font-family: var(--head-font); font-size: 1.05rem; font-weight: 700; text-transform: none; }
-.venue-location-trigger { display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0; margin-left: 8px; vertical-align: middle; border: 1px solid rgba(0, 53, 122, 0.18); border-radius: 50%; background: #fff; color: var(--head); box-shadow: 0 7px 18px rgba(0, 53, 122, 0.15); cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.gsc-header-logo { display: block; width: clamp(36px, 3.8vw, 48px); height: clamp(36px, 3.8vw, 48px); object-fit: contain; }
+.fact-venue dd { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.fact-venue dd > span { flex: 1; min-width: 0; }
+.venue-location-trigger { display: inline-grid; flex: 0 0 32px; place-items: center; width: 32px; height: 32px; padding: 0; margin: 0; border: 1px solid rgba(0, 53, 122, 0.18); border-radius: 50%; background: #fff; color: var(--head); box-shadow: 0 7px 18px rgba(0, 53, 122, 0.15); cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; }
 .venue-location-trigger svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .venue-location-trigger:hover { transform: translateY(-1px); box-shadow: 0 10px 20px rgba(0, 53, 122, 0.2); }
 .venue-location-trigger:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
@@ -293,8 +296,7 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
       <img class="brand-logo" src="assets/img/logo.webp" alt="Shapers Festival" width="1600" height="637">
     </a>
     <div class="header-side">
-      <p class="header-fact">29 December 2026 <span aria-hidden="true">·</span> Govt ITI Bhubaneswar</p>
-      <a class="btn btn-small" href="#rsvp">RSVP</a>
+      <img class="gsc-header-logo" src="assets/img/badge.webp" alt="Global Shapers Community Bhubaneswar" width="150" height="150">
     </div>
   </div>
 </header>
@@ -361,7 +363,7 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
 
     <div class="wrap">
       <dl class="facts">
-        <div class="fact fact-venue"><dt>Venue</dt><dd>Govt ITI Bhubaneswar<button class="venue-location-trigger" type="button" data-venue-map-open aria-haspopup="dialog" aria-controls="venue-map-stage" aria-expanded="false" aria-label="Open venue map"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg></button></dd></div>
+        <div class="fact fact-venue"><dt>Venue</dt><dd><span>Govt ITI Bhubaneswar</span><button class="venue-location-trigger" type="button" data-venue-map-open aria-haspopup="dialog" aria-controls="venue-map-stage" aria-expanded="false" aria-label="Open venue map"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg></button></dd></div>
         <div class="fact"><dt>Date</dt><dd>29 December 2026</dd></div>
         <div class="fact"><dt>Time</dt><dd>03:00 PM onwards</dd></div>
         <div class="fact"><dt>Entry</dt><dd>Free</dd></div>
@@ -615,8 +617,8 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
   </div>
 </footer>
 
-<script src="assets/motion.js?v=28"></script>
-<script src="assets/rsvp.js?v=28"></script>
+<script src="assets/motion.js?v=29"></script>
+<script src="assets/rsvp.js?v=29"></script>
 <div class="project-gallery-lightbox venue-map-stage" id="venue-map-stage" aria-hidden="true" hidden>
   <div class="project-gallery-scrim" data-venue-map-close></div>
   <section class="project-gallery-dialog venue-map-dialog" role="dialog" aria-modal="true" aria-labelledby="venue-map-stage-title" tabindex="-1">
