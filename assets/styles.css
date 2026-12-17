@@ -908,7 +908,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hero-copy .lockup-logo { height: auto; width: 100%; min-width: 0; max-width: 620px; }
 .hero-copy .lockup-year-art {
   display: block;
-  height: clamp(7.5rem, 28cqw, 15rem);
+  height: clamp(6rem, 26cqw, 15rem);
   width: auto;
   max-width: 100%;
   object-fit: contain;
