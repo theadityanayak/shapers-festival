@@ -19,7 +19,21 @@
 <link rel="preload" href="assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/styles.css?v=23">
+<link rel="stylesheet" href="assets/styles.css?v=24">
+<style>
+.event-countdown { margin-top: clamp(18px, 2.2vw, 26px); color: var(--deep); }
+.event-countdown-label { margin: 0 0 8px; color: var(--red); font-family: var(--head-font); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; }
+.event-countdown-values { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px clamp(12px, 1.8vw, 22px); color: var(--deep); font-family: var(--display); font-size: clamp(1.05rem, 0.85rem + 1.2vw, 1.55rem); line-height: 1.1; text-transform: uppercase; }
+.countdown-part { display: inline-flex; align-items: baseline; gap: 4px; }
+.countdown-part strong { color: var(--head); font-size: 1.35em; font-weight: 400; }
+.countdown-part span { font-family: var(--head-font); font-size: 0.62em; font-weight: 600; letter-spacing: 0.08em; }
+.event-countdown.is-today .event-countdown-values { display: block; font-family: var(--head-font); font-size: 1.05rem; font-weight: 700; text-transform: none; }
+.venue-map { margin-top: clamp(18px, 2.5vw, 28px); }
+.venue-map-frame { display: block; width: 100%; height: clamp(250px, 38vw, 390px); border: 0; border-radius: 14px; background: #e8eff3; box-shadow: 0 10px 24px rgba(0, 53, 122, 0.12); }
+.venue-map-directions { margin: 10px 2px 0; text-align: right; font-family: var(--head-font); font-size: 0.92rem; font-weight: 700; }
+.venue-map-directions a { text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; }
+@media (max-width: 720px) { .event-countdown { text-align: center; } .event-countdown-values { justify-content: center; } .venue-map-frame { height: 260px; } }
+</style>
   <script>
     /* Marks that JS is running so motion can start from a hidden state.
        If anything below fails to load, everything is shown after 1.2s. */
@@ -325,6 +339,14 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
         <div class="hero-actions">
           <a class="btn" href="#rsvp">RSVP for the festival</a>
         </div>
+        <div class="event-countdown" aria-label="Countdown to Shapers Festival">
+          <p class="event-countdown-label">Countdown to the festival</p>
+          <div class="event-countdown-values" id="festival-countdown" role="timer" aria-live="off" aria-label="Countdown to 29 December 2026 at 3 PM India Standard Time">
+            <span class="countdown-part"><strong data-countdown-days>--</strong><span>days</span></span>
+            <span class="countdown-part"><strong data-countdown-hours>--</strong><span>hours</span></span>
+            <span class="countdown-part"><strong data-countdown-minutes>--</strong><span>minutes</span></span>
+          </div>
+        </div>
       </div>
       <figure class="hero-art">
         <img src="assets/img/odisha-map.webp"
@@ -342,6 +364,10 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
         <div class="fact"><dt>Time</dt><dd>03:00 PM onwards</dd></div>
         <div class="fact"><dt>Entry</dt><dd>Free</dd></div>
       </dl>
+      <div class="venue-map">
+        <iframe class="venue-map-frame" title="Google map showing Govt ITI Bhubaneswar" src="https://maps.google.com/maps?q=Govt+ITI+Bhubaneswar&amp;output=embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <p class="venue-map-directions"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Govt+ITI+Bhubaneswar" target="_blank" rel="noopener noreferrer">Get directions</a></p>
+      </div>
     </div>
   </section>
 
@@ -359,7 +385,7 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
     <div class="wrap narrow">
       <p class="eyebrow">01</p>
       <h2 class="pill">Who we are</h2>
-      <p class="statement reveal">The Global Shapers Community is an initiative of the World Economic Forum, connecting young people through city-based hubs. The Bhubaneswar hub brings together diverse young people for local community action.</p>
+      <p class="statement reveal">The Global Shapers Community connects young people through city-based hubs. The Bhubaneswar hub brings together diverse young people for local community action.</p>
     </div>
   </section>
 
@@ -591,8 +617,8 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
   </div>
 </footer>
 
-<script src="assets/motion.js?v=23"></script>
-<script src="assets/rsvp.js?v=23"></script>
+<script src="assets/motion.js?v=24"></script>
+<script src="assets/rsvp.js?v=24"></script>
 <div class="project-gallery-lightbox" id="project-gallery" aria-hidden="true" hidden>
   <div class="project-gallery-scrim" data-gallery-close></div>
   <section class="project-gallery-dialog" role="dialog" aria-modal="true" aria-labelledby="project-gallery-title" tabindex="-1">
@@ -784,6 +810,31 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
     if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.15) step(dx < 0 ? 1 : -1);
   });
   stage.addEventListener('pointercancel', () => { swipeStart = null; });
+})();
+</script>
+<script>
+(() => {
+  const countdown = document.getElementById("festival-countdown");
+  if (!countdown) return;
+  const eventTime = Date.parse("2026-12-29T15:00:00+05:30");
+  let interval = null;
+  const updateCountdown = () => {
+    const remaining = eventTime - Date.now();
+    if (remaining <= 0) {
+      countdown.textContent = "It's today";
+      countdown.closest(".event-countdown").classList.add("is-today");
+      if (interval !== null) window.clearInterval(interval);
+      return;
+    }
+    const days = Math.floor(remaining / 86400000);
+    const hours = Math.floor((remaining % 86400000) / 3600000);
+    const minutes = Math.floor((remaining % 3600000) / 60000);
+    countdown.querySelector("[data-countdown-days]").textContent = String(days);
+    countdown.querySelector("[data-countdown-hours]").textContent = String(hours).padStart(2, "0");
+    countdown.querySelector("[data-countdown-minutes]").textContent = String(minutes).padStart(2, "0");
+  };
+  updateCountdown();
+  if (!countdown.closest(".event-countdown").classList.contains("is-today")) interval = window.setInterval(updateCountdown, 1000);
 })();
 </script>
 </body>
