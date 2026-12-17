@@ -611,31 +611,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .field-help { font-size: 0.82rem; line-height: 1.45; color: var(--body); }
 
 .form-status { font-size: 0.92rem; line-height: 1.55; color: var(--deep); }
-/* Force the depth layer out of document flow and give its feather nodes one fall. */
-#depth-feather-field {
-     position: absolute !important; inset: 0 auto auto 0; z-index: 0;
-     overflow: hidden; pointer-events: none; perspective: 950px;
-}
-main#top, .site-footer { position: relative; z-index: 1; }
-#depth-feather-field .depth-feather {
-     position: absolute !important; display: block !important;
-     width: var(--depth-size, 150px) !important; max-width: none !important;
-     top: var(--fall-start-y); left: var(--fall-start-left);
-     transform: rotate(var(--rot, 0deg)) !important; transform-origin: 50% 50%;
-     animation-name: depthFall, depthSway, depthTurnY !important;
-     animation-duration: var(--fall-duration, 52s), var(--sway-duration, 4.6s), var(--turn-duration, 9s) !important;
-     animation-delay: var(--fall-delay, 0s), var(--sway-delay, 0s), var(--turn-delay, 0s) !important;
-     animation-timing-function: ease-in-out, ease-in-out, linear !important;
-     animation-iteration-count: infinite !important;
-     will-change: top, left, scale, filter, translate, rotate;
-}
-#depth-feather-field .feather-photo {
-     clip-path: circle(50% at 50% 50%) !important;
-     transform: translate(-50%, -50%) !important; transition: none !important;
-}
-@media (prefers-reduced-motion: reduce) {
-     #depth-feather-field { display: block !important; }
-}
 .form-status:empty { display: none; }
 .form-status a { color: var(--head); }
 .form-status.is-error { color: var(--red); font-weight: 600; }
@@ -1204,80 +1179,134 @@ img.feather-photo {
      100% { rotate: y 346deg; }
 }
 
-/* One page-height depth stream, fed by the hero's photo-bearing feathers. */
+/* ============================================================
+   THE DEPTH FEATHER FIELD
+
+   One page-height field, built in motion.js from the feathers
+   authored in the sections and inserted before <main>.
+
+   STACKING. The field is a positioned element at z-index 0, so it
+   paints above the sections' own backgrounds (in-flow boxes, painted
+   first) and below every lifted content block (z-index 1). That is
+   the only arrangement that puts feathers behind the copy on a page
+   whose sections have opaque backgrounds. Content is lifted per
+   section child rather than per .wrap, so a block added straight
+   into a section still lands above the feathers.
+   ============================================================ */
+
 .fall .feather { animation: none !important; }
-#depth-feather-field { position: absolute; top: 0; left: 0; overflow: hidden; pointer-events: none; z-index: 0; perspective: 950px; }
-main#top, .site-footer { position: relative; z-index: 1; }
-#depth-feather-field .depth-feather {
-     position: absolute; top: var(--fall-start-y); left: var(--fall-start-left);
-     display: block; width: var(--depth-size, 150px); max-width: none;
-     transform: rotate(var(--rot, 0deg)) !important; transform-origin: 50% 50%;
-     animation-name: depthFall, depthSway, depthTurnY;
-     animation-duration: var(--fall-duration, 52s), var(--sway-duration, 4.6s), var(--turn-duration, 9s);
-     animation-delay: var(--fall-delay, 0s), var(--sway-delay, 0s), var(--turn-delay, 0s);
-     animation-timing-function: ease-in-out, ease-in-out, linear;
-     animation-iteration-count: infinite; will-change: top, left, scale, filter, translate, rotate;
+
+#depth-feather-field {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  pointer-events: none;
+  perspective: 950px;
+  z-index: 0;
 }
+
+main section > *,
+.site-footer > * { position: relative; z-index: 1; }
+
+#depth-feather-field .depth-feather {
+  position: absolute;
+  top: var(--fall-start-y);
+  left: var(--fall-start-left);
+  display: block;
+  width: var(--depth-size, 150px);
+  max-width: none;
+  transform: rotate(var(--rot, 0deg));
+  transform-origin: 50% 50%;
+  animation-name: depthFall, depthSway, depthTurnY;
+  animation-duration: var(--fall-duration, 52s), var(--sway-duration, 4.6s), var(--turn-duration, 9s);
+  animation-delay: var(--fall-delay, 0s), var(--sway-delay, 0s), var(--turn-delay, 0s);
+  animation-timing-function: ease-in-out, ease-in-out, linear;
+  animation-iteration-count: infinite;
+  will-change: top, left, scale, opacity, filter;
+}
+
 #depth-feather-field .depth-feather.bg { z-index: 1; }
 #depth-feather-field .depth-feather.mid { z-index: 2; }
 #depth-feather-field .depth-feather.fg { z-index: 3; }
+
 #depth-feather-field .feather-img { filter: drop-shadow(0 8px 14px rgba(0, 53, 122, 0.18)); }
 #depth-feather-field .feather-photo {
-     clip-path: circle(50% at 50% 50%) !important;
-     transform: translate(-50%, -50%) !important; transition: none !important;
+  clip-path: circle(50% at 50% 50%);
+  transform: translate(-50%, -50%);
+  transition: none;
 }
+
+/* the fall: out of the S small and soft, big and sharp by the end of the page */
 @keyframes depthFall {
-     0% { top: var(--fall-start-y); left: var(--fall-start-left); scale: .14; opacity: .20; filter: blur(4px); }
-     18% { top: 18%; left: var(--fall-fan-1); scale: .28; opacity: .36; filter: blur(3px); }
-     40% { top: 40%; left: var(--fall-fan-2); scale: .48; opacity: .56; filter: blur(1.9px); }
-     65% { top: 65%; left: var(--fall-fan-3); scale: .76; opacity: .78; filter: blur(.8px); }
-     84% { top: 84%; left: var(--fall-fan-4); scale: 1; opacity: .95; filter: blur(.15px); }
-     100% { top: calc(100% + 180px); left: var(--fall-target-left); scale: 1; opacity: 1; filter: blur(0); }
+  0%   { top: var(--fall-start-y); left: var(--fall-start-left); scale: .14; opacity: .2; filter: blur(4px); }
+  18%  { top: 18%; left: var(--fall-fan-1); scale: .28; opacity: .36; filter: blur(3px); }
+  40%  { top: 40%; left: var(--fall-fan-2); scale: .48; opacity: .56; filter: blur(1.9px); }
+  65%  { top: 65%; left: var(--fall-fan-3); scale: .76; opacity: .78; filter: blur(.8px); }
+  84%  { top: 84%; left: var(--fall-fan-4, var(--fall-fan-3)); scale: 1; opacity: .95; filter: blur(.15px); }
+  100% { top: calc(100% + 180px); left: var(--fall-target-left); scale: 1; opacity: 1; filter: blur(0); }
 }
 @keyframes depthSway {
-     0% { translate: -28px 0; }
-     22% { translate: 24px 0; }
-     48% { translate: 36px 0; }
-     72% { translate: -32px 0; }
-     100% { translate: 28px 0; }
+  0%   { translate: -28px 0; }
+  22%  { translate: 24px 0; }
+  48%  { translate: 36px 0; }
+  72%  { translate: -32px 0; }
+  100% { translate: 28px 0; }
 }
+/* a narrow 3D turn, so the photo in the eye keeps facing the viewer */
 @keyframes depthTurnY {
-     0% { rotate: y -18deg; }
-     25% { rotate: y 72deg; }
-     50% { rotate: y 180deg; }
-     75% { rotate: y 286deg; }
-     100% { rotate: y 342deg; }
+  0%   { rotate: y -12deg; }
+  25%  { rotate: y 0deg; }
+  50%  { rotate: y 12deg; }
+  75%  { rotate: y 0deg; }
+  100% { rotate: y -12deg; }
 }
 
-/* Keep the photo eye facing the viewer instead of flashing edge-on. */
-#depth-feather-field .depth-feather {
-     animation-duration: var(--fall-duration, 52s), var(--sway-duration, 4.6s), 16s !important;
-}
-@keyframes depthTurnY {
-     0% { rotate: y -12deg; }
-     25% { rotate: y 0deg; }
-     50% { rotate: y 12deg; }
-     75% { rotate: y 0deg; }
-     100% { rotate: y -12deg; }
-}
-
-/* Float the shared stream above section colors but keep copy above the stream. */
-#depth-feather-field { z-index: 1 !important; }
-main#top, .site-footer { z-index: auto !important; }
-main .wrap, .site-footer > * { position: relative; z-index: 2; }
-
-/* Keep the mobile depth field visible through the hero artwork. */
+/* on a phone the same travel reads as no movement, so the stream gets
+   its own, earlier fall and grows sooner */
 @media (max-width: 720px) {
-  #depth-feather-field { z-index: 1 !important; }
   #depth-feather-field .depth-feather {
-    animation-name: phoneDepthFall, depthSway, depthTurnY !important;
+    animation-name: phoneDepthFall, depthSway, depthTurnY;
   }
   @keyframes phoneDepthFall {
-    0% { top: var(--fall-start-y); left: var(--fall-start-left); scale: .38; opacity: .50; filter: blur(2px); }
-    18% { top: 18%; left: var(--fall-fan-1); scale: .60; opacity: .65; filter: blur(1.5px); }
-    40% { top: 40%; left: var(--fall-fan-2); scale: .82; opacity: .78; filter: blur(.9px); }
-    65% { top: 65%; left: var(--fall-fan-3); scale: 1; opacity: .90; filter: blur(.4px); }
-    84% { top: 84%; left: var(--fall-fan-4); scale: 1.06; opacity: .96; filter: blur(.1px); }
+    0%   { top: var(--fall-start-y); left: var(--fall-start-left); scale: .38; opacity: .5; filter: blur(2px); }
+    18%  { top: 18%; left: var(--fall-fan-1); scale: .6; opacity: .65; filter: blur(1.5px); }
+    40%  { top: 40%; left: var(--fall-fan-2); scale: .82; opacity: .78; filter: blur(.9px); }
+    65%  { top: 65%; left: var(--fall-fan-3); scale: 1; opacity: .9; filter: blur(.4px); }
+    84%  { top: 84%; left: var(--fall-fan-4, var(--fall-fan-3)); scale: 1.06; opacity: .96; filter: blur(.1px); }
     100% { top: calc(100% + 180px); left: var(--fall-target-left); scale: 1.06; opacity: 1; filter: blur(0); }
+  }
+
+  /* The copy column runs almost the full width of a phone, so the stream
+     is quieted where the text lives and left strong at the screen edges.
+     Feathers still read as falling; nothing sits legibly on the copy. */
+  #depth-feather-field {
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 6%, rgba(0, 0, 0, .5) 16%, rgba(0, 0, 0, .3) 34%, rgba(0, 0, 0, .3) 66%, rgba(0, 0, 0, .5) 84%, #000 94%, #000 100%);
+    mask-image: linear-gradient(90deg, #000 0%, #000 6%, rgba(0, 0, 0, .5) 16%, rgba(0, 0, 0, .3) 34%, rgba(0, 0, 0, .3) 66%, rgba(0, 0, 0, .5) 84%, #000 94%, #000 100%);
+  }
+}
+
+/* Six of the feathers loop through the hero view, so the effect is obvious
+   on open and shows several depths at once. The rest fall the whole page. */
+#depth-feather-field .depth-feather.hero-depth {
+  animation-name: heroDepthFall, depthSway, depthTurnY;
+}
+@keyframes heroDepthFall {
+  0%   { top: var(--fall-start-y); left: var(--fall-start-left); scale: .42; opacity: .45; filter: blur(2.6px); }
+  30%  { top: var(--hero-a); left: var(--fall-fan-1); scale: .62; opacity: .65; filter: blur(1.5px); }
+  60%  { top: var(--hero-b); left: var(--fall-fan-2); scale: .85; opacity: .85; filter: blur(.7px); }
+  84%  { top: var(--hero-c); left: var(--fall-fan-3); scale: 1; opacity: .95; filter: blur(.1px); }
+  100% { top: var(--hero-end); left: var(--fall-target-left); scale: 1.06; opacity: 1; filter: blur(0); }
+}
+
+/* The owner's phone reports prefers-reduced-motion: reduce. The page copy
+   goes still there, but the feather field keeps falling. */
+@media (prefers-reduced-motion: reduce) {
+  #depth-feather-field { display: block !important; }
+  #depth-feather-field .depth-feather {
+    animation-name: depthFall, depthSway, depthTurnY;
+  }
+  #depth-feather-field .depth-feather.hero-depth {
+    animation-name: heroDepthFall, depthSway, depthTurnY;
   }
 }
