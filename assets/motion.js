@@ -258,10 +258,11 @@
 
     /* the size ceiling is unchanged: 160px on a phone, 240px on a desktop */
     var HERO_SIZES = mobile ? [158, 138, 120, 104, 88, 74] : [240, 210, 186, 158, 132, 112];
-    var HERO_LEFT = [-0.07, 0.63, -0.09, 0.69, 0.38, 0.67];   /* fractions of page width */
+    var HERO_LEFT = [-0.07, 0.63, -0.09, 0.69, -0.05, 0.66];  /* fractions of page width */
     var PAGE_SIZES = mobile ? [150, 124, 104, 86, 70] : [232, 200, 172, 148, 126];
     var PAGE_LANES = [0.02, 0.94, 0.5, 0.1, 0.78, 0.3, 0.6, 0.86, 0.2, 0.42];
     var FAN = [0.35, 0.65, 0.88];
+    var HERO_FAN = [0.72, 0.86, 0.96];   /* the hero feathers reach the edges early */
 
     function place() {
       var width = doc.clientWidth || window.innerWidth;
@@ -313,7 +314,7 @@
         f.style.setProperty('--fall-start-left', px(startLeft));
         f.style.setProperty('--fall-start-y', px(startTop));
         f.style.setProperty('--fall-target-left', px(endLeft));
-        FAN.forEach(function (k, n) {
+        (isHero ? HERO_FAN : FAN).forEach(function (k, n) {
           f.style.setProperty('--fall-fan-' + (n + 1), px(startLeft + (endLeft - startLeft) * k));
         });
         f.style.setProperty('--sway-duration', (3.8 + (i % 6) * 0.45).toFixed(2) + 's');
