@@ -279,13 +279,12 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
   position:fixed; inset:0; z-index:1;
   width:100vw; height:100vh; height:100dvh;
   pointer-events:none; overflow:hidden; perspective:900px;
-  -webkit-mask-image:none; mask-image:none; mask-mode:alpha; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; -webkit-mask-size:100% 100%; mask-size:100% 100%;
 }
 #depth-feather-field .depth-feather {
   position:absolute; top:var(--spawn-eye-y,0); left:var(--spawn-eye-x,0);
   display:block; width:var(--depth-start-size,44px) !important;
   max-width:none !important; height:auto;
-  opacity:.8; filter:none;
+  opacity:.55; filter:none;
   transform:translate(calc(0% - var(--eye-x,50%)),calc(0% - var(--eye-y,50%))) !important;
   transform-origin:var(--eye-x,50%) var(--eye-y,50%);
   translate:0 0; rotate:0deg;
@@ -301,13 +300,12 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
 #depth-feather-field .feather-photo-image { pointer-events:none; }
 .fall { display:none !important; }
 @keyframes viewportFeatherFall {
-  0% { top:var(--spawn-eye-y); left:var(--spawn-eye-x); opacity:0; }
-  7% { top:var(--fall-a-y); left:var(--fall-a-x); opacity:.78; }
-  26% { top:var(--fall-b-y); left:var(--fall-b-x); opacity:.82; }
-  51% { top:var(--fall-c-y); left:var(--fall-c-x); opacity:.78; }
-  76% { top:var(--fall-d-y); left:var(--fall-d-x); opacity:.82; }
-  93% { opacity:.72; }
-  100% { top:var(--fall-end-y); left:var(--fall-end-x); opacity:0; }
+  0% { top:var(--spawn-eye-y); left:var(--spawn-eye-x); }
+  7% { top:var(--fall-a-y); left:var(--fall-a-x); }
+  26% { top:var(--fall-b-y); left:var(--fall-b-x); }
+  51% { top:var(--fall-c-y); left:var(--fall-c-x); }
+  76% { top:var(--fall-d-y); left:var(--fall-d-x); }
+  100% { top:var(--fall-end-y); left:var(--fall-end-x); }
 }
 @keyframes viewportFeatherSway {
   0%,100% { translate:var(--sway-start,-8px) 0; }
@@ -318,12 +316,11 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
   50% { rotate:var(--turn-mid,8deg); }
 }
 @media(max-width:720px) {
-  #depth-feather-field { -webkit-mask-image:none; mask-image:none; mask-mode:alpha; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; -webkit-mask-size:100% 100%; mask-size:100% 100%; }
   #depth-feather-field .depth-feather { width:var(--depth-start-size,28px) !important; }
   #depth-feather-field .depth-feather:nth-child(n+7) { display:none !important; }
 }
 @media(prefers-reduced-motion:reduce) {
-  #depth-feather-field .depth-feather { animation:none !important; opacity:.46 !important; }
+  #depth-feather-field .depth-feather { animation:none !important; opacity:.55 !important; }
 }
 </style>
 </head>
@@ -861,8 +858,6 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
   var MOBILE_SIZE_PATTERN = [24,26,28,30,32,34];
   var DESKTOP_SIZES = Array.from({length:DESKTOP_COUNT}, function (_, i) { return DESKTOP_SIZE_PATTERN[i % DESKTOP_SIZE_PATTERN.length]; });
   var MOBILE_SIZES = Array.from({length:MOBILE_COUNT}, function (_, i) { return MOBILE_SIZE_PATTERN[i % MOBILE_SIZE_PATTERN.length]; });
-  var OPACITY_PATTERN = [.82,.88,.78,.9,.84,.76,.86,.8,.89,.83,.78,.87];
-  var FEATHER_OPACITIES = Array.from({length:DESKTOP_COUNT}, function (_, i) { return OPACITY_PATTERN[i % OPACITY_PATTERN.length]; });
   var SVG = 'http://www.w3.org/2000/svg';
   var XLINK = 'http://www.w3.org/1999/xlink';
   var randomSeed = Math.random() * 100000;
@@ -934,12 +929,6 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
     field.className = 'depth-feather-field';
     field.setAttribute('aria-hidden', 'true');
 
-    var maskImageUrl = null;
-    field.style.maskMode = 'alpha';
-    field.style.webkitMaskRepeat = 'no-repeat';
-    field.style.maskRepeat = 'no-repeat';
-    field.style.webkitMaskSize = '100% 100%';
-    field.style.maskSize = '100% 100%';
     document.body.insertBefore(field, document.querySelector('main') || null);
 
     var feathers = authored.slice();
@@ -950,7 +939,6 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
       feather.classList.add('depth-feather', 'eye-in');
       feather.style.setProperty('--eye-x', (template.eyeX / template.width * 100).toFixed(2) + '%');
       feather.style.setProperty('--eye-y', (template.eyeY / template.height * 100).toFixed(2) + '%');
-      feather.style.setProperty('--feather-opacity', FEATHER_OPACITIES[index % FEATHER_OPACITIES.length]);
       feather.style.setProperty('--rot', (randomFor(index, 11) * 54 - 27).toFixed(2) + 'deg');
       feather.replaceChildren(createFeatherSvg(template, photoPath, index));
       field.appendChild(feather);
@@ -964,53 +952,6 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
     var height = 0;
     var tailX = 0;
     var frameQueued = false;
-
-    function updateCopyMask() {
-      var holes = [];
-      var lines = Object.create(null);
-      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-      var node;
-      while ((node = walker.nextNode())) {
-        if (!node.nodeValue || !node.nodeValue.trim()) continue;
-        var parent = node.parentElement;
-        if (!parent || parent.closest('script,style,svg,#depth-feather-field,[hidden]')) continue;
-        var style = window.getComputedStyle(parent);
-        if (style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) < .12) continue;
-        var parentBox = parent.getBoundingClientRect();
-        if (parentBox.bottom < 0 || parentBox.top > height || parentBox.right < 0 || parentBox.left > width) continue;
-        var range = document.createRange();
-        range.selectNodeContents(node);
-        var rects = range.getClientRects();
-        for (var rIndex = 0; rIndex < rects.length; rIndex++) {
-          var box = rects[rIndex];
-          if (box.width < 1 || box.height < 1 || box.bottom < 0 || box.top > height || box.right < 0 || box.left > width) continue;
-          var key = Math.round(box.top * 2) / 2 + ':' + Math.round(box.height * 2) / 2;
-          var line = lines[key] || (lines[key] = {left:box.left,right:box.right,top:box.top,bottom:box.bottom});
-          line.left = Math.min(line.left, box.left);
-          line.right = Math.max(line.right, box.right);
-          line.top = Math.min(line.top, box.top);
-          line.bottom = Math.max(line.bottom, box.bottom);
-        }
-      }
-      var xPad = mobile ? 12 : 16;
-      var yPad = mobile ? 9 : 10;
-      Object.keys(lines).forEach(function (key) {
-        var line = lines[key];
-        var left = clamp(line.left - xPad, 0, width);
-        var top = clamp(line.top - yPad, 0, height);
-        var right = clamp(line.right + xPad, 0, width);
-        var bottom = clamp(line.bottom + yPad, 0, height);
-        if (right <= left || bottom <= top) return;
-        holes.push('M' + left.toFixed(1) + ' ' + top.toFixed(1) + ' H' + right.toFixed(1) + ' V' + bottom.toFixed(1) + ' H' + left.toFixed(1) + ' Z');
-      });
-      var maskSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="' + height + '" viewBox="0 0 ' + width + ' ' + height + '"><path fill="white" fill-rule="evenodd" d="M0 0H' + width + 'V' + height + 'H0Z ' + holes.join(' ') + '"/></svg>';
-      var nextMaskUrl = URL.createObjectURL(new Blob([maskSvg], {type:'image/svg+xml'}));
-      field.style.webkitMaskImage = 'url("' + nextMaskUrl + '")';
-      field.style.maskImage = 'url("' + nextMaskUrl + '")';
-      var previousMaskUrl = maskImageUrl;
-      maskImageUrl = nextMaskUrl;
-      if (previousMaskUrl) setTimeout(function () { URL.revokeObjectURL(previousMaskUrl); }, 2000);
-    }
 
     function place() {
       mobile = window.innerWidth <= 720;
@@ -1075,7 +1016,6 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
         feather.style.setProperty('--turn-mid', (randomFor(index, 16) * 60 - 30).toFixed(1) + 'deg');
         feather.style.setProperty('--tail-static-scale', growth.toFixed(2));
       });
-      updateCopyMask();
     }
 
     function schedulePlace() {
@@ -1383,4 +1323,4 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
 })();
 </script>
 </body>
-    </html>
+  </html>
