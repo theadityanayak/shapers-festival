@@ -106,7 +106,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   #who .wrap.narrow > .eyebrow,
   #who .wrap.narrow > .pill {
     position: relative;
-    left: min(0px, calc((820px - var(--w)) / 2));
+    left: min(0px, calc((820px - min(980px, 100vw - 2 * var(--rail))) / 2));
   }
 }
 
@@ -1353,4 +1353,4 @@ main section > *,
   #depth-feather-field .depth-feather.hero-depth {
     animation-name: heroDepthFall, depthSway, depthTurnY;
   }
-                                                                                             }
+}
