@@ -284,6 +284,25 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
   #depth-feather-field { -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 2%,rgba(0,0,0,.85) 4%,rgba(0,0,0,.02) 12%,rgba(0,0,0,.02) 88%,rgba(0,0,0,.85) 96%,#000 98%,#000 100%); mask-image:linear-gradient(90deg,#000 0%,#000 2%,rgba(0,0,0,.85) 4%,rgba(0,0,0,.02) 12%,rgba(0,0,0,.02) 88%,rgba(0,0,0,.85) 96%,#000 98%,#000 100%); }
   #depth-feather-field .depth-feather { width:min(var(--depth-size, 32px), 32px) !important; filter:none !important; --rot:8deg !important; }
   #depth-feather-field .feather-img { opacity:calc(var(--art-opacity,.18) + .08); }
+  #depth-feather-field .depth-feather,
+  #depth-feather-field .depth-feather.hero-depth { animation-name:phoneDepthFall,previewSway,depthTurnY; }
+  #depth-feather-field .depth-feather.hero-depth { animation-name:previewHeroFall,previewSway,depthTurnY; }
+  @keyframes previewSway {
+    0% { translate:-5px 0; }
+    22% { translate:4px 0; }
+    48% { translate:6px 0; }
+    72% { translate:-4px 0; }
+    100% { translate:-5px 0; }
+  }
+  @keyframes previewHeroFall {
+    0% { top:var(--fall-start-y); left:var(--fall-start-left); scale:.82; opacity:0; }
+    8% { opacity:.68; }
+    30% { top:var(--hero-a); left:var(--fall-fan-1); scale:.90; opacity:.88; }
+    60% { top:var(--hero-b); left:var(--fall-fan-2); scale:1; opacity:.96; }
+    84% { top:var(--hero-c); left:var(--fall-fan-3); scale:1; opacity:.9; }
+    100% { top:var(--hero-end); left:var(--fall-target-left); scale:1; opacity:0; }
+  }
+
 }
 </style>
 </head>
@@ -872,8 +891,8 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
       var heroH = hr.height;
       var sourceX = scrollX + lr.left + lr.width * 0.16;
       var sourceY = scrollY + lr.top + lr.height * 0.5;
-      var margin = mobile ? 4 : 12;
-      var widest = mobile ? 36 : 88;
+      var margin = mobile ? 8 : 12;
+      var widest = mobile ? 40 : 88;
       var maxLeft = Math.max(margin, width - widest - margin);
 
       feathers.forEach(function (f, i) {
@@ -1222,4 +1241,4 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
 })();
 </script>
 </body>
-                                                      </html>
+  </html>
