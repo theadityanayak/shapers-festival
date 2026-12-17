@@ -279,8 +279,8 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
   position:fixed; inset:0; z-index:1;
   width:100vw; height:100vh; height:100dvh;
   pointer-events:none; overflow:hidden; perspective:900px;
-  -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 7%,rgba(0,0,0,.82) 10%,rgba(0,0,0,.1) 15%,rgba(0,0,0,.1) 85%,rgba(0,0,0,.82) 90%,#000 93%,#000 100%);
-  mask-image:linear-gradient(90deg,#000 0%,#000 7%,rgba(0,0,0,.82) 10%,rgba(0,0,0,.1) 15%,rgba(0,0,0,.1) 85%,rgba(0,0,0,.82) 90%,#000 93%,#000 100%);
+  -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 7%,rgba(0,0,0,.82) 10%,rgba(0,0,0,.25) 15%,rgba(0,0,0,.25) 85%,rgba(0,0,0,.82) 90%,#000 93%,#000 100%);
+  mask-image:linear-gradient(90deg,#000 0%,#000 7%,rgba(0,0,0,.82) 10%,rgba(0,0,0,.25) 15%,rgba(0,0,0,.25) 85%,rgba(0,0,0,.82) 90%,#000 93%,#000 100%);
 }
 #depth-feather-field .depth-feather {
   position:absolute; top:var(--spawn-eye-y,0); left:var(--spawn-eye-x,0);
@@ -319,7 +319,7 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
   50% { rotate:var(--turn-mid,8deg); }
 }
 @media(max-width:720px) {
-  #depth-feather-field { -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 3%,rgba(0,0,0,.82) 6%,rgba(0,0,0,.18) 10%,rgba(0,0,0,.18) 90%,rgba(0,0,0,.82) 94%,#000 97%,#000 100%); mask-image:linear-gradient(90deg,#000 0%,#000 3%,rgba(0,0,0,.82) 6%,rgba(0,0,0,.18) 10%,rgba(0,0,0,.18) 90%,rgba(0,0,0,.82) 94%,#000 97%,#000 100%); }
+  #depth-feather-field { -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 3%,rgba(0,0,0,.82) 6%,rgba(0,0,0,.22) 10%,rgba(0,0,0,.22) 90%,rgba(0,0,0,.82) 94%,#000 97%,#000 100%); mask-image:linear-gradient(90deg,#000 0%,#000 3%,rgba(0,0,0,.82) 6%,rgba(0,0,0,.22) 10%,rgba(0,0,0,.22) 90%,rgba(0,0,0,.82) 94%,#000 97%,#000 100%); }
   #depth-feather-field .depth-feather { width:var(--depth-start-size,28px) !important; }
   #depth-feather-field .depth-feather:nth-child(n+7) { display:none !important; }
 }
@@ -1329,4 +1329,4 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
 })();
 </script>
 </body>
-                                     </html>
+                                                                                    </html>
