@@ -906,18 +906,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   margin-bottom: clamp(14px, 2vw, 22px);
 }
 .hero-copy .lockup-logo { height: auto; width: 100%; min-width: 0; max-width: 620px; }
-.hero-copy .lockup-year {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: clamp(4.8rem, 18cqw, 10rem);
-  line-height: 0.72;
-  letter-spacing: 0.02em;
-  color: var(--logo);
-  white-space: nowrap;
+.hero-copy .lockup-year-art {
+  display: block;
+  height: clamp(7.5rem, 28cqw, 15rem);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
 }
-.hero-copy .lockup-year span { display: block; }
 
 @media (max-width: 720px) {
   .hero-copy .lockup {
@@ -927,7 +922,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     margin-bottom: 16px;
   }
   .hero-copy .lockup-logo { width: min(100%, 300px); }
-  .hero-copy .lockup-year { font-size: 4.8rem; }
+  .hero-copy .lockup-year-art { height: 7.5rem; }
 }
 
 .hero-tagline {
