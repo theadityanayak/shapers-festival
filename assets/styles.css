@@ -1292,10 +1292,10 @@ main section > *,
   animation-name: heroDepthFall, depthSway, depthTurnY;
 }
 @keyframes heroDepthFall {
-  0%   { top: var(--fall-start-y); left: var(--fall-start-left); scale: .42; opacity: .45; filter: blur(2.6px); }
-  30%  { top: var(--hero-a); left: var(--fall-fan-1); scale: .62; opacity: .65; filter: blur(1.5px); }
-  60%  { top: var(--hero-b); left: var(--fall-fan-2); scale: .85; opacity: .85; filter: blur(.7px); }
-  84%  { top: var(--hero-c); left: var(--fall-fan-3); scale: 1; opacity: .95; filter: blur(.1px); }
+  0%   { top: var(--fall-start-y); left: var(--fall-start-left); scale: .42; opacity: .62; filter: blur(2px); }
+  30%  { top: var(--hero-a); left: var(--fall-fan-1); scale: .62; opacity: .75; filter: blur(1.2px); }
+  60%  { top: var(--hero-b); left: var(--fall-fan-2); scale: .85; opacity: .9; filter: blur(.5px); }
+  84%  { top: var(--hero-c); left: var(--fall-fan-3); scale: 1; opacity: .97; filter: blur(0); }
   100% { top: var(--hero-end); left: var(--fall-target-left); scale: 1.06; opacity: 1; filter: blur(0); }
 }
 
