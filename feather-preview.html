@@ -282,7 +282,7 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
 #depth-feather-field .feather-photo { display:none !important; }
 @media(max-width:720px) {
   #depth-feather-field { -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 2%,rgba(0,0,0,.85) 4%,rgba(0,0,0,.02) 12%,rgba(0,0,0,.02) 88%,rgba(0,0,0,.85) 96%,#000 98%,#000 100%); mask-image:linear-gradient(90deg,#000 0%,#000 2%,rgba(0,0,0,.85) 4%,rgba(0,0,0,.02) 12%,rgba(0,0,0,.02) 88%,rgba(0,0,0,.85) 96%,#000 98%,#000 100%); }
-  #depth-feather-field .depth-feather { width:min(var(--depth-size, 42px), 42px) !important; filter:none !important; }
+  #depth-feather-field .depth-feather { width:min(var(--depth-size, 32px), 32px) !important; filter:none !important; --rot:8deg !important; }
   #depth-feather-field .feather-img { opacity:calc(var(--art-opacity,.18) + .08); }
 }
 </style>
@@ -852,10 +852,10 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
     });
 
     /* the preview keeps feathers near their source size. */
-    var HERO_SIZES = mobile ? [76, 72, 68, 64, 60, 56] : [96, 90, 84, 78, 72, 66];
-    var HERO_LEFT = mobile ? [0.00, 0.92, 0.01, 0.93, 0.02, 0.90] : [0.02, 0.94, 0.04, 0.93, 0.03, 0.89]; /* edge lanes */
-    var PAGE_SIZES = mobile ? [76, 70, 64, 58, 52] : [94, 88, 82, 76, 70];
-    var PAGE_LANES = mobile ? [0.01, 0.995, 0.02, 0.99, 0.03, 1.00, 0.01, 0.995, 0.02, 0.99] : [0.02, 0.97, 0.05, 0.94, 0.11, 0.89, 0.03, 0.96, 0.08, 0.92];
+    var HERO_SIZES = mobile ? [32, 30, 28, 26, 24, 22] : [96, 90, 84, 78, 72, 66];
+    var HERO_LEFT = mobile ? [0.01, 0.88, 0.02, 0.87, 0.03, 0.89] : [0.02, 0.94, 0.04, 0.93, 0.03, 0.89]; /* edge lanes */
+    var PAGE_SIZES = mobile ? [32, 30, 28, 26, 24] : [94, 88, 82, 76, 70];
+    var PAGE_LANES = mobile ? [0.01, 0.99, 0.02, 0.98, 0.03, 1.00, 0.00, 0.995, 0.02, 0.99] : [0.02, 0.97, 0.05, 0.94, 0.11, 0.89, 0.03, 0.96, 0.08, 0.92];
     var FAN = [0.35, 0.65, 0.88];
     var HERO_FAN = [0.72, 0.86, 0.96];   /* the hero feathers reach the edges early */
 
@@ -872,8 +872,8 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
       var heroH = hr.height;
       var sourceX = scrollX + lr.left + lr.width * 0.16;
       var sourceY = scrollY + lr.top + lr.height * 0.5;
-      var margin = mobile ? 2 : 12;
-      var widest = mobile ? 48 : 88;
+      var margin = mobile ? 4 : 12;
+      var widest = mobile ? 36 : 88;
       var maxLeft = Math.max(margin, width - widest - margin);
 
       feathers.forEach(function (f, i) {
@@ -1222,4 +1222,4 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
 })();
 </script>
 </body>
-                                                            </html>
+                                                      </html>
