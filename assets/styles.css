@@ -1237,14 +1237,19 @@ main section > *,
   transition: none;
 }
 
-/* the fall: out of the S small and soft, big and sharp by the end of the page */
+/* the fall: out of the S small and soft, big and sharp by the end of the page.
+   Every feather fades in at the top and out at the bottom, and motion.js gives
+   each one its own duration and phase, so the wrap back to the top always
+   happens while that feather is invisible and no two ever reset together. */
 @keyframes depthFall {
-  0%   { top: var(--fall-start-y); left: var(--fall-start-left); scale: .14; opacity: .2; filter: blur(4px); }
+  0%   { top: var(--fall-start-y); left: var(--fall-start-left); scale: .14; opacity: 0; filter: blur(4px); }
+  7%   { opacity: .24; }
   18%  { top: 18%; left: var(--fall-fan-1); scale: .28; opacity: .36; filter: blur(3px); }
   40%  { top: 40%; left: var(--fall-fan-2); scale: .48; opacity: .56; filter: blur(1.9px); }
   65%  { top: 65%; left: var(--fall-fan-3); scale: .76; opacity: .78; filter: blur(.8px); }
-  84%  { top: 84%; left: var(--fall-fan-4, var(--fall-fan-3)); scale: 1; opacity: .95; filter: blur(.15px); }
-  100% { top: calc(100% + 180px); left: var(--fall-target-left); scale: 1; opacity: 1; filter: blur(0); }
+  84%  { top: 84%; left: var(--fall-fan-4, var(--fall-fan-3)); scale: 1; opacity: .92; filter: blur(.15px); }
+  93%  { opacity: .42; }
+  100% { top: calc(100% + 180px); left: var(--fall-target-left); scale: 1; opacity: 0; filter: blur(0); }
 }
 @keyframes depthSway {
   0%   { translate: -28px 0; }
@@ -1269,12 +1274,14 @@ main section > *,
     animation-name: phoneDepthFall, depthSway, depthTurnY;
   }
   @keyframes phoneDepthFall {
-    0%   { top: var(--fall-start-y); left: var(--fall-start-left); scale: .38; opacity: .5; filter: blur(2px); }
+    0%   { top: var(--fall-start-y); left: var(--fall-start-left); scale: .38; opacity: 0; filter: blur(2px); }
+    7%   { opacity: .52; }
     18%  { top: 18%; left: var(--fall-fan-1); scale: .6; opacity: .65; filter: blur(1.5px); }
     40%  { top: 40%; left: var(--fall-fan-2); scale: .82; opacity: .78; filter: blur(.9px); }
     65%  { top: 65%; left: var(--fall-fan-3); scale: 1; opacity: .9; filter: blur(.4px); }
-    84%  { top: 84%; left: var(--fall-fan-4, var(--fall-fan-3)); scale: 1.06; opacity: .96; filter: blur(.1px); }
-    100% { top: calc(100% + 180px); left: var(--fall-target-left); scale: 1.06; opacity: 1; filter: blur(0); }
+    84%  { top: 84%; left: var(--fall-fan-4, var(--fall-fan-3)); scale: 1.06; opacity: .94; filter: blur(.1px); }
+    93%  { opacity: .44; }
+    100% { top: calc(100% + 180px); left: var(--fall-target-left); scale: 1.06; opacity: 0; filter: blur(0); }
   }
 
   /* The copy column runs almost the full width of a phone, so the stream
@@ -1301,11 +1308,12 @@ main section > *,
   animation-name: heroDepthFall, depthSway, depthTurnY;
 }
 @keyframes heroDepthFall {
-  0%   { top: var(--fall-start-y); left: var(--fall-start-left); scale: .42; opacity: .62; filter: blur(2px); }
-  30%  { top: var(--hero-a); left: var(--fall-fan-1); scale: .62; opacity: .75; filter: blur(1.2px); }
-  60%  { top: var(--hero-b); left: var(--fall-fan-2); scale: .85; opacity: .9; filter: blur(.5px); }
-  84%  { top: var(--hero-c); left: var(--fall-fan-3); scale: 1; opacity: .97; filter: blur(0); }
-  100% { top: var(--hero-end); left: var(--fall-target-left); scale: 1.06; opacity: 1; filter: blur(0); }
+  0%   { top: var(--fall-start-y); left: var(--fall-start-left); scale: .42; opacity: 0; filter: blur(2px); }
+  8%   { opacity: .5; }
+  30%  { top: var(--hero-a); left: var(--fall-fan-1); scale: .62; opacity: .72; filter: blur(1.2px); }
+  60%  { top: var(--hero-b); left: var(--fall-fan-2); scale: .85; opacity: .88; filter: blur(.5px); }
+  84%  { top: var(--hero-c); left: var(--fall-fan-3); scale: 1; opacity: .94; filter: blur(0); }
+  100% { top: var(--hero-end); left: var(--fall-target-left); scale: 1.06; opacity: 0; filter: blur(0); }
 }
 
 /* The owner's phone reports prefers-reduced-motion: reduce. The page copy
