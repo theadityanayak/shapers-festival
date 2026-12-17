@@ -279,7 +279,7 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
   position:fixed; inset:0; z-index:1;
   width:100vw; height:100vh; height:100dvh;
   pointer-events:none; overflow:hidden; perspective:900px;
-  -webkit-mask-image:url(#depth-feather-copy-mask); mask-image:url(#depth-feather-copy-mask); mask-mode:alpha;
+  -webkit-mask-image:none; mask-image:none; mask-mode:alpha; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; -webkit-mask-size:100% 100%; mask-size:100% 100%;
 }
 #depth-feather-field .depth-feather {
   position:absolute; top:var(--spawn-eye-y,0); left:var(--spawn-eye-x,0);
@@ -318,7 +318,7 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
   50% { rotate:var(--turn-mid,8deg); }
 }
 @media(max-width:720px) {
-  #depth-feather-field { -webkit-mask-image:url(#depth-feather-copy-mask); mask-image:url(#depth-feather-copy-mask); mask-mode:alpha; }
+  #depth-feather-field { -webkit-mask-image:none; mask-image:none; mask-mode:alpha; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; -webkit-mask-size:100% 100%; mask-size:100% 100%; }
   #depth-feather-field .depth-feather { width:var(--depth-start-size,28px) !important; }
   #depth-feather-field .depth-feather:nth-child(n+7) { display:none !important; }
 }
@@ -934,32 +934,12 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
     field.className = 'depth-feather-field';
     field.setAttribute('aria-hidden', 'true');
 
-    var maskSvg = document.createElementNS(SVG, 'svg');
-    maskSvg.setAttribute('aria-hidden', 'true');
-    maskSvg.style.position = 'fixed';
-    maskSvg.style.left = '0'; maskSvg.style.top = '0';
-    maskSvg.style.width = '100vw'; maskSvg.style.height = '100vh';
-    maskSvg.style.overflow = 'hidden'; maskSvg.style.pointerEvents = 'none';
-    var maskDefs = document.createElementNS(SVG, 'defs');
-    var copyMask = document.createElementNS(SVG, 'mask');
-    copyMask.setAttribute('id', 'depth-feather-copy-mask');
-    copyMask.setAttribute('maskUnits', 'userSpaceOnUse');
-    copyMask.setAttribute('maskContentUnits', 'userSpaceOnUse');
-    copyMask.setAttribute('mask-type', 'alpha');
-    copyMask.setAttribute('x', '0'); copyMask.setAttribute('y', '0');
-    copyMask.setAttribute('width', '100%'); copyMask.setAttribute('height', '100%');
-    var maskBase = document.createElementNS(SVG, 'rect');
-    maskBase.setAttribute('x', '0'); maskBase.setAttribute('y', '0');
-    maskBase.setAttribute('width', '100%'); maskBase.setAttribute('height', '100%');
-    maskBase.setAttribute('fill', 'white');
-    copyMask.appendChild(maskBase);
-    maskDefs.appendChild(copyMask);
-    maskSvg.appendChild(maskDefs);
-    document.body.insertBefore(maskSvg, document.body.firstChild);
-    field.style.webkitMaskImage = 'url(#depth-feather-copy-mask)';
-    field.style.maskImage = 'url(#depth-feather-copy-mask)';
+    var maskImageUrl = null;
     field.style.maskMode = 'alpha';
-
+    field.style.webkitMaskRepeat = 'no-repeat';
+    field.style.maskRepeat = 'no-repeat';
+    field.style.webkitMaskSize = '100% 100%';
+    field.style.maskSize = '100% 100%';
     document.body.insertBefore(field, document.querySelector('main') || null);
 
     var feathers = authored.slice();
@@ -986,11 +966,7 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
     var frameQueued = false;
 
     function updateCopyMask() {
-      copyMask.setAttribute('width', width);
-      copyMask.setAttribute('height', height);
-      maskBase.setAttribute('width', width);
-      maskBase.setAttribute('height', height);
-      while (copyMask.childNodes.length > 1) copyMask.removeChild(copyMask.lastChild);
+      var holes = [];
       var lines = Object.create(null);
       var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       var node;
@@ -1025,15 +1001,15 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
         var right = clamp(line.right + xPad, 0, width);
         var bottom = clamp(line.bottom + yPad, 0, height);
         if (right <= left || bottom <= top) return;
-        var hole = document.createElementNS(SVG, 'rect');
-        hole.setAttribute('x', left.toFixed(1));
-        hole.setAttribute('y', top.toFixed(1));
-        hole.setAttribute('width', (right - left).toFixed(1));
-        hole.setAttribute('height', (bottom - top).toFixed(1));
-        hole.setAttribute('fill', 'black');
-        hole.setAttribute('fill-opacity', '0');
-        copyMask.appendChild(hole);
+        holes.push('<rect x="' + left.toFixed(1) + '" y="' + top.toFixed(1) + '" width="' + (right - left).toFixed(1) + '" height="' + (bottom - top).toFixed(1) + '" fill="white" fill-opacity="0"/>');
       });
+      var maskSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="' + height + '" viewBox="0 0 ' + width + ' ' + height + '"><rect width="' + width + '" height="' + height + '" fill="white"/>' + holes.join('') + '</svg>';
+      var nextMaskUrl = URL.createObjectURL(new Blob([maskSvg], {type:'image/svg+xml'}));
+      field.style.webkitMaskImage = 'url("' + nextMaskUrl + '")';
+      field.style.maskImage = 'url("' + nextMaskUrl + '")';
+      var previousMaskUrl = maskImageUrl;
+      maskImageUrl = nextMaskUrl;
+      if (previousMaskUrl) setTimeout(function () { URL.revokeObjectURL(previousMaskUrl); }, 2000);
     }
 
     function place() {
