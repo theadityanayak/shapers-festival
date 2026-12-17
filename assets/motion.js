@@ -286,7 +286,6 @@
             if (!originals.length) { return; }
             var feathers = originals.slice();
             originals.forEach(function (feather) { feathers.push(feather.cloneNode(true)); });
-            for (var extra = 0; extra < 4; extra++) { feathers.push(originals[extra].cloneNode(true)); }
             var count = feathers.length;
             var doc = document.documentElement;
             var mobile = window.innerWidth <= 720;
