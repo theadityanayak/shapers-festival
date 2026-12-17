@@ -112,13 +112,33 @@
 
     function applyCountdownClearance() {
       if (!countdown) return;
-      var countdownRect = countdown.getBoundingClientRect();
-      if (countdownRect.width <= 0 || countdownRect.height <= 0) return;
+      var label = countdown.querySelector('.event-countdown-label');
+      var parts = countdown.querySelectorAll('.countdown-part');
+      var contentRects = [];
+      if (label) {
+        var labelRange = document.createRange();
+        labelRange.selectNodeContents(label);
+        Array.prototype.forEach.call(labelRange.getClientRects(), function (rect) {
+          if (rect.width > 0 && rect.height > 0) contentRects.push(rect);
+        });
+      }
+      Array.prototype.forEach.call(parts, function (part) {
+        var rect = part.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) contentRects.push(rect);
+      });
+      if (!contentRects.length) return;
+      var content = contentRects.reduce(function (bounds, rect) {
+        bounds.left = Math.min(bounds.left, rect.left);
+        bounds.right = Math.max(bounds.right, rect.right);
+        bounds.top = Math.min(bounds.top, rect.top);
+        bounds.bottom = Math.max(bounds.bottom, rect.bottom);
+        return bounds;
+      }, { left: Infinity, right: -Infinity, top: Infinity, bottom: -Infinity });
       var zone = {
-        left: countdownRect.left - countdownClearance,
-        right: countdownRect.right + countdownClearance,
-        top: countdownRect.top - countdownClearance,
-        bottom: countdownRect.bottom + countdownClearance
+        left: content.left - countdownClearance,
+        right: content.right + countdownClearance,
+        top: content.top - countdownClearance,
+        bottom: content.bottom + countdownClearance
       };
       var updates = [];
       feathers.forEach(function (feather) {
