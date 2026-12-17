@@ -741,7 +741,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  * { transition: none !important; animation: none !important; }
+  * { transition: none !important; }
 }
 
 
@@ -1071,8 +1071,7 @@ img.feather-photo {
     clip-path: circle(50% at 50% 50%) !important;
     transform: translate(-50%, -50%) !important;
   }
-  .js .feather,
-  .js .hero-art img { animation: none !important; }
+  
   .project:hover { transform: none; }
   .project:hover .pnum { transform: none; }
   .progress { display: none; }
