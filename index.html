@@ -272,6 +272,59 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
   .project-gallery-main.is-animating { animation-duration: 1ms !important; }
 }
 </style>
+<style id="feather-live-overrides">
+/* Fixed viewport feather layer. Page copy stays above it. */
+#depth-feather-field {
+  position:fixed; inset:0; z-index:1;
+  width:100vw; height:100vh; height:100dvh;
+  pointer-events:none; overflow:hidden; perspective:900px;
+  --preview-feather-opacity:.50;
+  -webkit-mask:none !important; mask:none !important;
+}
+#depth-feather-field .depth-feather {
+  position:absolute; top:var(--spawn-eye-y,0); left:var(--spawn-eye-x,0);
+  display:block; width:var(--depth-start-size,44px) !important;
+  max-width:none !important; height:auto;
+  opacity:var(--preview-feather-opacity) !important; filter:none;
+  transform:translate(calc(0% - var(--eye-x,50%)),calc(0% - var(--eye-y,50%))) !important;
+  transform-origin:var(--eye-x,50%) var(--eye-y,50%);
+  translate:0 0; rotate:0deg;
+  animation-name:viewportFeatherFall,viewportFeatherSway,viewportFeatherTurn;
+  animation-duration:var(--fall-duration,28s),var(--sway-duration,7s),var(--turn-duration,16s);
+  animation-timing-function:linear,ease-in-out,ease-in-out;
+  animation-iteration-count:infinite,infinite,infinite;
+  animation-delay:var(--fall-delay,0s),var(--sway-delay,0s),var(--turn-delay,0s);
+  animation-fill-mode:none;
+  will-change:top,left,width,translate,rotate;
+}
+#depth-feather-field .feather-svg { display:block; width:100%; height:auto; overflow:visible; pointer-events:none; }
+#depth-feather-field .feather-photo-image { pointer-events:none; }
+.fall { display:none !important; }
+@keyframes viewportFeatherFall {
+  0% { top:var(--spawn-eye-y); left:var(--spawn-eye-x); }
+  7% { top:var(--fall-a-y); left:var(--fall-a-x); }
+  26% { top:var(--fall-b-y); left:var(--fall-b-x); }
+  51% { top:var(--fall-c-y); left:var(--fall-c-x); }
+  76% { top:var(--fall-d-y); left:var(--fall-d-x); }
+  100% { top:var(--fall-end-y); left:var(--fall-end-x); }
+}
+@keyframes viewportFeatherSway {
+  0%,100% { translate:var(--sway-start,-8px) 0; }
+  50% { translate:var(--sway-end,8px) 0; }
+}
+@keyframes viewportFeatherTurn {
+  0%,100% { rotate:var(--turn-start,-8deg); }
+  50% { rotate:var(--turn-mid,8deg); }
+}
+@media(max-width:720px) {
+  #depth-feather-field { -webkit-mask:none !important; mask:none !important; }
+  #depth-feather-field .depth-feather { width:var(--depth-start-size,28px) !important; animation-name:viewportFeatherFall,viewportFeatherSway,viewportFeatherTurn !important; opacity:var(--preview-feather-opacity) !important; }
+  #depth-feather-field .depth-feather:nth-child(n+7) { display:none !important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #depth-feather-field .depth-feather { animation:none !important; opacity:var(--preview-feather-opacity) !important; }
+}
+</style>
 </head>
 <body>
 <div class="progress" aria-hidden="true"><span></span></div>
@@ -618,6 +671,7 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
 </footer>
 
 <script src="assets/motion.js?v=29"></script>
+<script src="assets/feather-layer.js?v=1"></script>
 <script src="assets/rsvp.js?v=29"></script>
 <div class="project-gallery-lightbox venue-map-stage" id="venue-map-stage" aria-hidden="true" hidden>
   <div class="project-gallery-scrim" data-venue-map-close></div>
