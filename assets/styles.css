@@ -611,6 +611,31 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .field-help { font-size: 0.82rem; line-height: 1.45; color: var(--body); }
 
 .form-status { font-size: 0.92rem; line-height: 1.55; color: var(--deep); }
+/* Force the depth layer out of document flow and give its feather nodes one fall. */
+#depth-feather-field {
+     position: absolute !important; inset: 0 auto auto 0; z-index: 0;
+     overflow: hidden; pointer-events: none; perspective: 950px;
+}
+main#top, .site-footer { position: relative; z-index: 1; }
+#depth-feather-field .depth-feather {
+     position: absolute !important; display: block !important;
+     width: var(--depth-size, 150px) !important; max-width: none !important;
+     top: var(--fall-start-y); left: var(--fall-start-left);
+     transform: rotate(var(--rot, 0deg)) !important; transform-origin: 50% 50%;
+     animation-name: depthFall, depthSway, depthTurnY !important;
+     animation-duration: var(--fall-duration, 52s), var(--sway-duration, 4.6s), var(--turn-duration, 9s) !important;
+     animation-delay: var(--fall-delay, 0s), var(--sway-delay, 0s), var(--turn-delay, 0s) !important;
+     animation-timing-function: ease-in-out, ease-in-out, linear !important;
+     animation-iteration-count: infinite !important;
+     will-change: top, left, scale, filter, translate, rotate;
+}
+#depth-feather-field .feather-photo {
+     clip-path: circle(50% at 50% 50%) !important;
+     transform: translate(-50%, -50%) !important; transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+     #depth-feather-field { display: none !important; }
+}
 .form-status:empty { display: none; }
 .form-status a { color: var(--head); }
 .form-status.is-error { color: var(--red); font-weight: 600; }
