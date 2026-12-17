@@ -279,8 +279,7 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
   position:fixed; inset:0; z-index:1;
   width:100vw; height:100vh; height:100dvh;
   pointer-events:none; overflow:hidden; perspective:900px;
-  -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 7%,rgba(0,0,0,.82) 10%,rgba(0,0,0,.25) 15%,rgba(0,0,0,.25) 85%,rgba(0,0,0,.82) 90%,#000 93%,#000 100%);
-  mask-image:linear-gradient(90deg,#000 0%,#000 7%,rgba(0,0,0,.82) 10%,rgba(0,0,0,.25) 15%,rgba(0,0,0,.25) 85%,rgba(0,0,0,.82) 90%,#000 93%,#000 100%);
+  -webkit-mask-image:url(#depth-feather-copy-mask); mask-image:url(#depth-feather-copy-mask); mask-mode:luminance;
 }
 #depth-feather-field .depth-feather {
   position:absolute; top:var(--spawn-eye-y,0); left:var(--spawn-eye-x,0);
@@ -319,7 +318,7 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
   50% { rotate:var(--turn-mid,8deg); }
 }
 @media(max-width:720px) {
-  #depth-feather-field { -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 3%,rgba(0,0,0,.82) 6%,rgba(0,0,0,.22) 10%,rgba(0,0,0,.22) 90%,rgba(0,0,0,.82) 94%,#000 97%,#000 100%); mask-image:linear-gradient(90deg,#000 0%,#000 3%,rgba(0,0,0,.82) 6%,rgba(0,0,0,.22) 10%,rgba(0,0,0,.22) 90%,rgba(0,0,0,.82) 94%,#000 97%,#000 100%); }
+  #depth-feather-field { -webkit-mask-image:url(#depth-feather-copy-mask); mask-image:url(#depth-feather-copy-mask); mask-mode:luminance; }
   #depth-feather-field .depth-feather { width:var(--depth-start-size,28px) !important; }
   #depth-feather-field .depth-feather:nth-child(n+7) { display:none !important; }
 }
@@ -934,6 +933,32 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
     field.id = 'depth-feather-field';
     field.className = 'depth-feather-field';
     field.setAttribute('aria-hidden', 'true');
+
+    var maskSvg = document.createElementNS(SVG, 'svg');
+    maskSvg.setAttribute('aria-hidden', 'true');
+    maskSvg.style.position = 'fixed';
+    maskSvg.style.width = '0'; maskSvg.style.height = '0';
+    maskSvg.style.overflow = 'hidden'; maskSvg.style.pointerEvents = 'none';
+    var maskDefs = document.createElementNS(SVG, 'defs');
+    var copyMask = document.createElementNS(SVG, 'mask');
+    copyMask.setAttribute('id', 'depth-feather-copy-mask');
+    copyMask.setAttribute('maskUnits', 'userSpaceOnUse');
+    copyMask.setAttribute('maskContentUnits', 'userSpaceOnUse');
+    copyMask.setAttribute('mask-type', 'luminance');
+    copyMask.setAttribute('x', '0'); copyMask.setAttribute('y', '0');
+    copyMask.setAttribute('width', '100%'); copyMask.setAttribute('height', '100%');
+    var maskBase = document.createElementNS(SVG, 'rect');
+    maskBase.setAttribute('x', '0'); maskBase.setAttribute('y', '0');
+    maskBase.setAttribute('width', '100%'); maskBase.setAttribute('height', '100%');
+    maskBase.setAttribute('fill', 'white');
+    copyMask.appendChild(maskBase);
+    maskDefs.appendChild(copyMask);
+    maskSvg.appendChild(maskDefs);
+    document.body.insertBefore(maskSvg, document.body.firstChild);
+    field.style.webkitMaskImage = 'url(#depth-feather-copy-mask)';
+    field.style.maskImage = 'url(#depth-feather-copy-mask)';
+    field.style.maskMode = 'luminance';
+
     document.body.insertBefore(field, document.querySelector('main') || null);
 
     var feathers = authored.slice();
@@ -958,6 +983,56 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
     var height = 0;
     var tailX = 0;
     var frameQueued = false;
+
+    function updateCopyMask() {
+      copyMask.setAttribute('width', width);
+      copyMask.setAttribute('height', height);
+      maskBase.setAttribute('width', width);
+      maskBase.setAttribute('height', height);
+      while (copyMask.childNodes.length > 1) copyMask.removeChild(copyMask.lastChild);
+      var lines = Object.create(null);
+      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      var node;
+      while ((node = walker.nextNode())) {
+        if (!node.nodeValue || !node.nodeValue.trim()) continue;
+        var parent = node.parentElement;
+        if (!parent || parent.closest('script,style,svg,#depth-feather-field,[hidden],[aria-hidden="true"]')) continue;
+        var style = window.getComputedStyle(parent);
+        if (style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) < .12) continue;
+        var parentBox = parent.getBoundingClientRect();
+        if (parentBox.bottom < 0 || parentBox.top > height || parentBox.right < 0 || parentBox.left > width) continue;
+        var range = document.createRange();
+        range.selectNodeContents(node);
+        var rects = range.getClientRects();
+        for (var rIndex = 0; rIndex < rects.length; rIndex++) {
+          var box = rects[rIndex];
+          if (box.width < 1 || box.height < 1 || box.bottom < 0 || box.top > height || box.right < 0 || box.left > width) continue;
+          var key = Math.round(box.top * 2) / 2 + ':' + Math.round(box.height * 2) / 2;
+          var line = lines[key] || (lines[key] = {left:box.left,right:box.right,top:box.top,bottom:box.bottom});
+          line.left = Math.min(line.left, box.left);
+          line.right = Math.max(line.right, box.right);
+          line.top = Math.min(line.top, box.top);
+          line.bottom = Math.max(line.bottom, box.bottom);
+        }
+      }
+      var xPad = mobile ? 9 : 12;
+      var yPad = mobile ? 4 : 5;
+      Object.keys(lines).forEach(function (key) {
+        var line = lines[key];
+        var left = clamp(line.left - xPad, 0, width);
+        var top = clamp(line.top - yPad, 0, height);
+        var right = clamp(line.right + xPad, 0, width);
+        var bottom = clamp(line.bottom + yPad, 0, height);
+        if (right <= left || bottom <= top) return;
+        var hole = document.createElementNS(SVG, 'rect');
+        hole.setAttribute('x', left.toFixed(1));
+        hole.setAttribute('y', top.toFixed(1));
+        hole.setAttribute('width', (right - left).toFixed(1));
+        hole.setAttribute('height', (bottom - top).toFixed(1));
+        hole.setAttribute('fill', 'black');
+        copyMask.appendChild(hole);
+      });
+    }
 
     function place() {
       mobile = window.innerWidth <= 720;
@@ -1022,6 +1097,7 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
         feather.style.setProperty('--turn-mid', (randomFor(index, 16) * 60 - 30).toFixed(1) + 'deg');
         feather.style.setProperty('--tail-static-scale', growth.toFixed(2));
       });
+      updateCopyMask();
     }
 
     function schedulePlace() {
@@ -1329,4 +1405,4 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
 })();
 </script>
 </body>
-                                                                                    </html>
+    </html>
