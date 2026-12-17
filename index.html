@@ -19,7 +19,7 @@
 <link rel="preload" href="assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/styles.css?v=22">
+<link rel="stylesheet" href="assets/styles.css?v=23">
   <script>
     /* Marks that JS is running so motion can start from a hidden state.
        If anything below fails to load, everything is shown after 1.2s. */
@@ -591,8 +591,8 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
   </div>
 </footer>
 
-<script src="assets/motion.js?v=22"></script>
-<script src="assets/rsvp.js?v=22"></script>
+<script src="assets/motion.js?v=23"></script>
+<script src="assets/rsvp.js?v=23"></script>
 <div class="project-gallery-lightbox" id="project-gallery" aria-hidden="true" hidden>
   <div class="project-gallery-scrim" data-gallery-close></div>
   <section class="project-gallery-dialog" role="dialog" aria-modal="true" aria-labelledby="project-gallery-title" tabindex="-1">
@@ -625,20 +625,32 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
 (() => {
   const photoLists = {
     'doorways-to-discovery': [
-      { src: 'assets/img/photos/p01.webp', alt: 'Children from a government school gathered in a gallery of the natural history museum' },
-      { src: 'assets/img/photos/p02.webp', alt: 'A class of children sitting in rows in front of an exhibit wall' },
-      { src: 'assets/img/photos/p03.webp', alt: 'A child looking into a lit museum diorama of a forest' },
-      { src: 'assets/img/photos/p04.webp', alt: 'Two volunteers looking at a wall of butterfly specimens with children' },
-      { src: 'assets/img/photos/p05.webp', alt: 'The group photographed together outside the museum building' },
-      { src: 'assets/img/photos/p06.webp', alt: 'Children at an exhibit case with a volunteer' }
+      { src: 'assets/img/photos/doorways-whale-skull.webp', alt: 'Children viewing a whale skull exhibit at the natural history museum' },
+      { src: 'assets/img/photos/doorways-crocodile.webp', alt: 'Children looking at a crocodile exhibit at the museum' },
+      { src: 'assets/img/photos/doorways-butterfly-display.webp', alt: 'Children seated in front of a display of butterfly specimens' }
     ],
     'project-prajna': [
-      { src: 'assets/img/photos/p11.webp', alt: 'A facilitator speaking at a session, in front of a blackboard' },
-      { src: 'assets/img/photos/p12.webp', alt: 'A facilitator writing on a blackboard during a community session' }
+      { src: 'assets/img/photos/project-prajna-01.webp', alt: 'A group sitting in a circle on the classroom floor with a banner' },
+      { src: 'assets/img/photos/project-prajna-02.webp', alt: 'Girls sitting with their packs in their hands' },
+      { src: 'assets/img/photos/project-prajna-03.webp', alt: 'Two women handing a pack over at the blackboard' },
+      { src: 'assets/img/photos/project-prajna-04.webp', alt: 'The group eating together outside' },
+      { src: 'assets/img/photos/project-prajna-05.webp', alt: 'A woman lifting a child outside the house' }
     ],
     'discoveries-of-odisha': [],
-    'bee-the-change': [],
-    'climate-sketch': []
+    'bee-the-change': [
+      { src: 'assets/img/photos/bee-the-change-01.webp', alt: 'Children looking at the painted Bee Box' },
+      { src: 'assets/img/photos/bee-the-change-02.webp', alt: 'A man and boy pointing at the Bee Box' },
+      { src: 'assets/img/photos/bee-the-change-03.webp', alt: 'A group of children gathered around the Bee Box' },
+      { src: 'assets/img/photos/bee-the-change-04.webp', alt: 'A boy peering into the Bee Box opening' },
+      { src: 'assets/img/photos/bee-the-change-05.webp', alt: 'Bees on the comb behind the hive glass' }
+    ],
+    'climate-sketch': [
+      { src: 'assets/img/photos/climate-sketch-01.webp', alt: 'A laptop on the lectern shows the Climate Sketch title slide' },
+      { src: 'assets/img/photos/climate-sketch-02.webp', alt: 'A team works together at desks during Climate Sketch' },
+      { src: 'assets/img/photos/climate-sketch-03.webp', alt: 'Three students discuss an idea during Climate Sketch' },
+      { src: 'assets/img/photos/climate-sketch-04.webp', alt: 'A student writes Net Back India on a chart' },
+      { src: 'assets/img/photos/climate-sketch-05.webp', alt: 'A student presents a community-verified climate fund chart' }
+    ]
   };
 
   const lightbox = document.getElementById('project-gallery');
