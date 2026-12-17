@@ -19,21 +19,22 @@
 <link rel="preload" href="assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/styles.css?v=27">
+<link rel="stylesheet" href="assets/styles.css?v=28">
 <style>
-.event-countdown { position: relative; isolation: isolate; margin-top: clamp(18px, 2.2vw, 26px); padding: 12px 0; color: #fff; }
-.event-countdown::before { content: ""; position: absolute; z-index: -1; inset: -32px auto -32px; width: 100vw; left: calc(100% - 50vw); background: radial-gradient(ellipse at center, rgba(0, 53, 122, 0.96) 0%, rgba(0, 53, 122, 0.92) 48%, rgba(0, 53, 122, 0.68) 68%, rgba(0, 53, 122, 0.28) 84%, rgba(0, 53, 122, 0) 100%); pointer-events: none; }
-.event-countdown-label { margin: 0 0 8px; color: #fff; font-family: var(--head-font); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; }
-.event-countdown-values { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px clamp(12px, 1.8vw, 22px); color: #fff; font-family: var(--display); font-size: clamp(1.05rem, 0.85rem + 1.2vw, 1.55rem); line-height: 1.1; text-transform: uppercase; }
-.countdown-part { display: inline-flex; align-items: baseline; gap: 4px; }
-.countdown-part strong { color: #fff; font-size: 1.35em; font-weight: 400; }
-.countdown-part span { color: #fff; font-family: var(--head-font); font-size: 0.62em; font-weight: 600; letter-spacing: 0.08em; }
+.event-countdown { position: relative; margin-top: clamp(18px, 2.2vw, 26px); padding: 12px 0; color: var(--body); }
+.event-countdown-label { margin: 0 0 8px; color: var(--red); font-family: var(--head-font); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; font-variant: small-caps; }
+.event-countdown-values { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px clamp(18px, 3vw, 32px); color: var(--body); font-family: var(--display); font-size: clamp(1.05rem, 0.85rem + 1.2vw, 1.55rem); line-height: 1.1; text-transform: uppercase; }
+.countdown-part { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.countdown-part strong { color: var(--body); font-size: 1.35em; font-weight: 400; }
+.countdown-part span { color: var(--body); font-family: var(--head-font); font-size: 0.62em; font-weight: 600; letter-spacing: 0.08em; font-variant: small-caps; }
 .event-countdown.is-today .event-countdown-values { display: block; font-family: var(--head-font); font-size: 1.05rem; font-weight: 700; text-transform: none; }
-.venue-map { margin-top: clamp(18px, 2.5vw, 28px); }
-.venue-map-frame { display: block; width: 100%; height: clamp(250px, 38vw, 390px); border: 0; border-radius: 14px; background: #e8eff3; box-shadow: 0 10px 24px rgba(0, 53, 122, 0.12); }
-.venue-map-directions { margin: 10px 2px 0; text-align: right; font-family: var(--head-font); font-size: 0.92rem; font-weight: 700; }
-.venue-map-directions a { text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; }
-@media (max-width: 720px) { .event-countdown { text-align: center; } .event-countdown-values { justify-content: center; } .venue-map-frame { height: 260px; } .event-countdown::before { left: calc((100% - 100vw) / 2); } }
+.venue-location-trigger { display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0; margin-left: 8px; vertical-align: middle; border: 1px solid rgba(0, 53, 122, 0.18); border-radius: 50%; background: #fff; color: var(--head); box-shadow: 0 7px 18px rgba(0, 53, 122, 0.15); cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.venue-location-trigger svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.venue-location-trigger:hover { transform: translateY(-1px); box-shadow: 0 10px 20px rgba(0, 53, 122, 0.2); }
+.venue-location-trigger:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+.venue-map-stage-frame { display: block; width: 100%; height: min(54vh, 470px); min-height: 260px; border: 0; border-radius: 18px; background: #e8eff3; }
+.venue-map-stage-actions { display: flex; justify-content: flex-end; margin-top: 14px; }
+@media (max-width: 720px) { .event-countdown { text-align: center; } .event-countdown-values { justify-content: center; } .venue-map-stage-frame { height: 260px; } .venue-map-stage-actions .btn { width: 100%; } }
 </style>
   <script>
     /* Marks that JS is running so motion can start from a hidden state.
@@ -360,15 +361,11 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
 
     <div class="wrap">
       <dl class="facts">
-        <div class="fact"><dt>Venue</dt><dd>Govt ITI Bhubaneswar</dd></div>
+        <div class="fact fact-venue"><dt>Venue</dt><dd>Govt ITI Bhubaneswar<button class="venue-location-trigger" type="button" data-venue-map-open aria-haspopup="dialog" aria-controls="venue-map-stage" aria-expanded="false" aria-label="Open venue map"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg></button></dd></div>
         <div class="fact"><dt>Date</dt><dd>29 December 2026</dd></div>
         <div class="fact"><dt>Time</dt><dd>03:00 PM onwards</dd></div>
         <div class="fact"><dt>Entry</dt><dd>Free</dd></div>
       </dl>
-      <div class="venue-map">
-        <iframe class="venue-map-frame" title="Google map showing Govt ITI Bhubaneswar" src="https://maps.google.com/maps?q=20.2727165%2C85.8214003&amp;output=embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        <p class="venue-map-directions"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=20.2727165%2C85.8214003" target="_blank" rel="noopener noreferrer">Get directions</a></p>
-      </div>
     </div>
   </section>
 
@@ -618,8 +615,22 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
   </div>
 </footer>
 
-<script src="assets/motion.js?v=27"></script>
-<script src="assets/rsvp.js?v=27"></script>
+<script src="assets/motion.js?v=28"></script>
+<script src="assets/rsvp.js?v=28"></script>
+<div class="project-gallery-lightbox venue-map-stage" id="venue-map-stage" aria-hidden="true" hidden>
+  <div class="project-gallery-scrim" data-venue-map-close></div>
+  <section class="project-gallery-dialog venue-map-dialog" role="dialog" aria-modal="true" aria-labelledby="venue-map-stage-title" tabindex="-1">
+    <div class="project-gallery-heading">
+      <div>
+        <p class="project-gallery-kicker">Venue map</p>
+        <h2 class="project-gallery-title" id="venue-map-stage-title">Govt ITI Bhubaneswar</h2>
+      </div>
+      <button class="project-gallery-close" type="button" data-venue-map-close aria-label="Close venue map">×</button>
+    </div>
+    <iframe class="venue-map-stage-frame" title="Google map showing Govt ITI Bhubaneswar" src="https://maps.google.com/maps?q=20.2727165%2C85.8214003&amp;output=embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <div class="venue-map-stage-actions"><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=20.2727165%2C85.8214003" target="_blank" rel="noopener noreferrer">Get directions</a></div>
+  </section>
+</div>
 <div class="project-gallery-lightbox" id="project-gallery" aria-hidden="true" hidden>
   <div class="project-gallery-scrim" data-gallery-close></div>
   <section class="project-gallery-dialog" role="dialog" aria-modal="true" aria-labelledby="project-gallery-title" tabindex="-1">
@@ -836,6 +847,58 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
   };
   updateCountdown();
   if (!countdown.closest(".event-countdown").classList.contains("is-today")) interval = window.setInterval(updateCountdown, 1000);
+})();
+</script>
+<script>
+(() => {
+  const stage = document.getElementById('venue-map-stage');
+  const trigger = document.querySelector('[data-venue-map-open]');
+  if (!stage || !trigger) return;
+  const dialog = stage.querySelector('[role="dialog"]');
+  const closeButton = stage.querySelector('.project-gallery-close');
+  const directions = stage.querySelector('.venue-map-stage-actions a');
+  let isOpen = false;
+  let returnFocus = null;
+  function openStage() {
+    returnFocus = trigger;
+    stage.hidden = false;
+    stage.setAttribute('aria-hidden', 'false');
+    trigger.setAttribute('aria-expanded', 'true');
+    document.documentElement.classList.add('project-gallery-open');
+    document.body.classList.add('project-gallery-open');
+    isOpen = true;
+    closeButton.focus();
+  }
+  function closeStage() {
+    if (!isOpen) return;
+    stage.hidden = true;
+    stage.setAttribute('aria-hidden', 'true');
+    trigger.setAttribute('aria-expanded', 'false');
+    document.documentElement.classList.remove('project-gallery-open');
+    document.body.classList.remove('project-gallery-open');
+    isOpen = false;
+    if (returnFocus && document.contains(returnFocus)) returnFocus.focus();
+  }
+  trigger.addEventListener('click', openStage);
+  stage.querySelectorAll('[data-venue-map-close]').forEach((item) => item.addEventListener('click', (event) => {
+    if (event.currentTarget === event.target || event.currentTarget === closeButton) closeStage();
+  }));
+  document.addEventListener('keydown', (event) => {
+    if (!isOpen) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeStage();
+    } else if (event.key === 'Tab') {
+      const focusable = [closeButton, directions].filter((item) => item && !item.hidden);
+      if (event.shiftKey && document.activeElement === focusable[0]) {
+        event.preventDefault();
+        focusable[focusable.length - 1].focus();
+      } else if (!event.shiftKey && document.activeElement === focusable[focusable.length - 1]) {
+        event.preventDefault();
+        focusable[0].focus();
+      }
+    }
+  });
 })();
 </script>
 </body>
