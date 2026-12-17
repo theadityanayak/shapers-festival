@@ -572,6 +572,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   box-shadow: 0 26px 60px rgba(0, 20, 45, 0.3);
 }
 
+[hidden] { display: none !important; }
+
 .rsvp-form { display: grid; gap: clamp(15px, 1.9vw, 20px); }
 
 .field { display: grid; gap: 7px; }
