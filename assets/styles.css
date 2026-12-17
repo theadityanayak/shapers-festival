@@ -1268,7 +1268,7 @@ main#top .wrap, .site-footer > * { position: relative; z-index: 2; }
 
 /* Keep the mobile depth field visible through the hero artwork. */
 @media (max-width: 720px) {
-  #depth-feather-field { z-index: 3 !important; }
+  #depth-feather-field { z-index: 1 !important; }
   #depth-feather-field .depth-feather {
     animation-name: phoneDepthFall, depthSway, depthTurnY !important;
   }
