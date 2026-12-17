@@ -26,9 +26,10 @@
     document.documentElement.className += ' js';
     window.addEventListener('load', function () {
       setTimeout(function () {
-        if (!document.querySelector('.reveal.in')) {
-          var all = document.querySelectorAll('.reveal, .hero-line');
-          for (var i = 0; i < all.length; i++) { all[i].classList.add('in'); }
+        /* if motion.js never ran, drop the js flag: every hidden start
+           state is scoped to it, so the page shows complete and still */
+        if (!document.documentElement.classList.contains('motion-ready')) {
+          document.documentElement.classList.remove('js');
         }
       }, 1200);
     });
@@ -49,6 +50,7 @@
 </script>
 </head>
 <body>
+<div class="progress" aria-hidden="true"><span></span></div>
 
 <a class="skip-link" href="#rsvp">Skip to the RSVP form</a>
 

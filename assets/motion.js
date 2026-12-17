@@ -1,7 +1,8 @@
 /* Motion for the Shapers Festival page.
-   Quiet and consistent: sections ease in, the headline rises in sequence,
-   the map drifts slower than the page, the feathers parallax by plane, and
-   the RSVP envelope opens once and ends in a usable form.
+   Quiet and consistent: the wordmark settles, section labels slide in, body
+   copy rises line by line, the facts and project cards stagger, each photo
+   settles into its feather eye, the map and feathers drift, and the RSVP
+   envelope opens once and ends in a usable form.
 
    Everything degrades: with reduced motion or no JS the page is complete
    and still. Nothing here is required to read or to RSVP. */
@@ -10,6 +11,9 @@
 
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hasIO = 'IntersectionObserver' in window;
+
+  /* tells the safety net in <head> that this file ran */
+  document.documentElement.classList.add('motion-ready');
 
   /* ---------- the RSVP envelope ---------- */
   var env = document.getElementById('rsvp-env');
@@ -49,33 +53,111 @@
 
   if (reduced) { return; }
 
-  /* ---------- headline ---------- */
-  var line = document.querySelector('.hero-line');
-  if (line) {
-    requestAnimationFrame(function () { line.classList.add('in'); });
+  /* ---------- one observer helper ---------- */
+  var watched = [];
+  function watch(el, cls, opts) {
+    if (!el) { return; }
+    if (!hasIO) { el.classList.add(cls); return; }
+    watched.push({ el: el, cls: cls, opts: opts });
   }
-
-  /* ---------- sections easing in ---------- */
-  var reveals = [].slice.call(document.querySelectorAll('.reveal'));
-  if (hasIO && reveals.length) {
-    var revealObserver = new IntersectionObserver(function (entries) {
+  function runWatchers() {
+    if (!watched.length) { return; }
+    if (!hasIO) {
+      watched.forEach(function (w) { w.el.classList.add(w.cls); });
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
-          entry.target.classList.add('in');
-          revealObserver.unobserve(entry.target);
+          entry.target.classList.add(entry.target.getAttribute('data-in-class'));
+          observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
-    reveals.forEach(function (el) { revealObserver.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add('in'); });
+    }, { threshold: 0.16, rootMargin: '0px 0px -6% 0px' });
+    watched.forEach(function (w) {
+      w.el.setAttribute('data-in-class', w.cls);
+      observer.observe(w.el);
+    });
   }
+
+  /* ---------- hero: wordmark settles, lines rise ---------- */
+  var lockup = document.querySelector('.lockup');
+  var heroLine = document.querySelector('.hero-line');
+  requestAnimationFrame(function () {
+    if (lockup) { lockup.classList.add('in'); }
+    if (heroLine) { heroLine.classList.add('in'); }
+  });
+
+  /* ---------- body copy: split into lines, rise in sequence ---------- */
+  function splitLines(el) {
+    if (!el || el.getAttribute('data-split')) { return; }
+    var text = (el.textContent || '').replace(/\s+/g, ' ').trim();
+    if (!text) { return; }
+    el.setAttribute('data-split', '1');
+    var words = text.split(' ');
+    var frag = document.createDocumentFragment();
+    words.forEach(function (word, i) {
+      var span = document.createElement('span');
+      span.className = 'w';
+      span.textContent = word;
+      frag.appendChild(span);
+      if (i < words.length - 1) { frag.appendChild(document.createTextNode(' ')); }
+    });
+    el.textContent = '';
+    el.appendChild(frag);
+    el.classList.add('split');
+
+    /* group words into visual lines so each line rises together */
+    var spans = el.querySelectorAll('.w');
+    var line = -1, prevTop = null;
+    for (var i = 0; i < spans.length; i++) {
+      var top = spans[i].offsetTop;
+      if (prevTop === null || Math.abs(top - prevTop) > 3) { line++; prevTop = top; }
+      spans[i].style.setProperty('--ln', line);
+    }
+  }
+
+  var copy = [].slice.call(document.querySelectorAll('.statement.reveal, .kicker.reveal'));
+  copy.forEach(function (el) {
+    el.classList.remove('reveal');
+    splitLines(el);
+    watch(el, 'in');
+  });
+
+  /* ---------- section labels: eyebrow then pill, from the side ---------- */
+  [].slice.call(document.querySelectorAll('.pill')).forEach(function (pill) {
+    var head = pill.closest('.section-head, .split-head, .day-copy, .rsvp-copy, .wrap') || pill.parentNode;
+    var eyebrow = head.querySelector('.eyebrow');
+    if (eyebrow) {
+      eyebrow.classList.remove('reveal');
+      watch(eyebrow, 'in');
+    }
+    pill.classList.remove('reveal');
+    watch(pill, 'in');
+    if (head.classList.contains('reveal')) { head.classList.remove('reveal'); }
+  });
+
+  /* ---------- hero facts rise in sequence ---------- */
+  var facts = document.querySelector('.facts');
+  if (facts) { watch(facts, 'in'); }
+
+  /* ---------- each photo settles into its feather eye ---------- */
+  [].slice.call(document.querySelectorAll('.feather')).forEach(function (f) {
+    watch(f, 'eye-in');
+  });
+
+  /* ---------- everything else that just eases in ---------- */
+  var reveals = [].slice.call(document.querySelectorAll('.reveal'));
+  reveals.forEach(function (el) { watch(el, 'in'); });
+
+  runWatchers();
 
   if (!('requestAnimationFrame' in window)) { return; }
 
-  /* ---------- parallax: feathers by plane, and the map slower ---------- */
+  /* ---------- scroll: parallax, map drift, progress bar ---------- */
   var AMPLITUDE = { fg: 34, mid: 16, bg: 6 };
   var map = document.querySelector('.hero-art img');
+  var bar = document.querySelector('.progress span');
 
   var items = [].slice.call(document.querySelectorAll('.feather')).map(function (el) {
     var amp = el.classList.contains('fg') ? AMPLITUDE.fg
@@ -83,7 +165,6 @@
     return { el: el, amp: amp, prop: '--py', pageY: 0 };
   });
   if (map) { items.push({ el: map, amp: -26, prop: '--mapy', pageY: 0 }); }
-  if (!items.length) { return; }
 
   function measure() {
     var scroll = window.scrollY || window.pageYOffset || 0;
@@ -106,6 +187,12 @@
         it.el.style.setProperty(it.prop, v);
       }
     });
+    if (bar) {
+      var doc = document.documentElement;
+      var max = (doc.scrollHeight - window.innerHeight);
+      var pct = max > 0 ? (scroll / max) * 100 : 0;
+      bar.style.width = (pct > 100 ? 100 : pct).toFixed(2) + '%';
+    }
     ticking = false;
   }
   function onScroll() {

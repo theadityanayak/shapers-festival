@@ -60,15 +60,28 @@ seconds after it starts, and it does not replay if you scroll away and back.
 
 ## Motion, and how it degrades
 
-Sections ease in once as they enter, the three supporting lines rise in sequence,
-project cards lift slightly on hover, the Odisha map drifts slower than the page,
-and the feathers parallax by depth plane. All of it is CSS transitions driven by
+Everything is CSS transforms, opacity and clip-path, driven by
 IntersectionObserver and one scroll frame loop. No animation library.
 
-`prefers-reduced-motion: reduce` turns every transition off: content is visible in
-its final position, the envelope is open, and nothing moves on scroll. With JS
-switched off entirely the page is complete and still; a 1.2 second safety net in
-the head also reveals everything if `motion.js` fails to load.
+- The wordmark settles on load; the three supporting lines rise in sequence.
+- Section labels slide in from the left, eyebrow first, then the pill.
+- Body copy is split into visual lines by `motion.js` and each line rises in
+  order, 85 ms apart. The split happens once, on load; the words stay ordinary
+  text if the script never runs.
+- The four hero facts and the three project cards stagger in.
+- Each photo settles into its feather eye: it starts at 1.26 scale inside a small
+  circular clip and eases out to the full circle.
+- The feathers and the Odisha map drift a few pixels on a long ambient loop, and
+  parallax on scroll by depth plane.
+- Project cards lift on hover and the number badge answers the pointer.
+- A 3 px progress bar runs along the top on scroll.
+
+`prefers-reduced-motion: reduce` puts every one of these in its final state and
+stops the loops: nothing moves, the envelope is open, the form is usable, and the
+progress bar is hidden. With JS switched off, or if `motion.js` fails to load,
+the page is complete and still: every hidden start state is scoped to the `js`
+class, and a 1.2 second check in the head drops that class if the script never
+reported for duty.
 
 ## The page, in order
 
