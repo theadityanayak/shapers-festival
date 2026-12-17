@@ -1265,3 +1265,19 @@ main#top, .site-footer { position: relative; z-index: 1; }
 #depth-feather-field { z-index: 1 !important; }
 main#top, .site-footer { z-index: auto !important; }
 main#top .wrap, .site-footer > * { position: relative; z-index: 2; }
+
+/* Keep the mobile depth field visible through the hero artwork. */
+@media (max-width: 720px) {
+  #depth-feather-field { z-index: 3 !important; }
+  #depth-feather-field .depth-feather {
+    animation-name: phoneDepthFall, depthSway, depthTurnY !important;
+  }
+  @keyframes phoneDepthFall {
+    0% { top: var(--fall-start-y); left: var(--fall-start-left); scale: .38; opacity: .50; filter: blur(2px); }
+    18% { top: 18%; left: var(--fall-fan-1); scale: .60; opacity: .65; filter: blur(1.5px); }
+    40% { top: 40%; left: var(--fall-fan-2); scale: .82; opacity: .78; filter: blur(.9px); }
+    65% { top: 65%; left: var(--fall-fan-3); scale: 1; opacity: .90; filter: blur(.4px); }
+    84% { top: 84%; left: var(--fall-fan-4); scale: 1.06; opacity: .96; filter: blur(.1px); }
+    100% { top: calc(100% + 180px); left: var(--fall-target-left); scale: 1.06; opacity: 1; filter: blur(0); }
+  }
+}
