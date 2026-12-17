@@ -1264,7 +1264,7 @@ main#top, .site-footer { position: relative; z-index: 1; }
 /* Float the shared stream above section colors but keep copy above the stream. */
 #depth-feather-field { z-index: 1 !important; }
 main#top, .site-footer { z-index: auto !important; }
-main#top .wrap, .site-footer > * { position: relative; z-index: 2; }
+main .wrap, .site-footer > * { position: relative; z-index: 2; }
 
 /* Keep the mobile depth field visible through the hero artwork. */
 @media (max-width: 720px) {
