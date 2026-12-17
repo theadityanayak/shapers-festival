@@ -19,7 +19,7 @@
 <link rel="preload" href="assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/styles.css?v=21">
+<link rel="stylesheet" href="assets/styles.css?v=22">
   <script>
     /* Marks that JS is running so motion can start from a hidden state.
        If anything below fails to load, everything is shown after 1.2s. */
@@ -591,8 +591,8 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
   </div>
 </footer>
 
-<script src="assets/motion.js?v=21"></script>
-<script src="assets/rsvp.js?v=21"></script>
+<script src="assets/motion.js?v=22"></script>
+<script src="assets/rsvp.js?v=22"></script>
 <div class="project-gallery-lightbox" id="project-gallery" aria-hidden="true" hidden>
   <div class="project-gallery-scrim" data-gallery-close></div>
   <section class="project-gallery-dialog" role="dialog" aria-modal="true" aria-labelledby="project-gallery-title" tabindex="-1">
@@ -608,7 +608,7 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
       <figure class="project-gallery-photo project-gallery-main" data-direction="next"><img alt=""></figure>
       <div class="project-gallery-photo project-gallery-side is-next" aria-hidden="true"><img alt=""></div>
     </div>
-    <p class="project-gallery-count" aria-live="polite"></p>
+    <p class="project-gallery-count visually-hidden" aria-live="polite"></p>
     <div class="project-gallery-controls">
       <button class="project-gallery-nav" type="button" data-gallery-previous aria-label="Previous photo">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"></path></svg>
