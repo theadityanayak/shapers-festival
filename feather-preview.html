@@ -279,7 +279,7 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
   position:fixed; inset:0; z-index:1;
   width:100vw; height:100vh; height:100dvh;
   pointer-events:none; overflow:hidden; perspective:900px;
-  -webkit-mask-image:url(#depth-feather-copy-mask); mask-image:url(#depth-feather-copy-mask); mask-mode:luminance;
+  -webkit-mask-image:url(#depth-feather-copy-mask); mask-image:url(#depth-feather-copy-mask); mask-mode:alpha;
 }
 #depth-feather-field .depth-feather {
   position:absolute; top:var(--spawn-eye-y,0); left:var(--spawn-eye-x,0);
@@ -318,7 +318,7 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
   50% { rotate:var(--turn-mid,8deg); }
 }
 @media(max-width:720px) {
-  #depth-feather-field { -webkit-mask-image:url(#depth-feather-copy-mask); mask-image:url(#depth-feather-copy-mask); mask-mode:luminance; }
+  #depth-feather-field { -webkit-mask-image:url(#depth-feather-copy-mask); mask-image:url(#depth-feather-copy-mask); mask-mode:alpha; }
   #depth-feather-field .depth-feather { width:var(--depth-start-size,28px) !important; }
   #depth-feather-field .depth-feather:nth-child(n+7) { display:none !important; }
 }
@@ -937,14 +937,15 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
     var maskSvg = document.createElementNS(SVG, 'svg');
     maskSvg.setAttribute('aria-hidden', 'true');
     maskSvg.style.position = 'fixed';
-    maskSvg.style.width = '0'; maskSvg.style.height = '0';
+    maskSvg.style.left = '0'; maskSvg.style.top = '0';
+    maskSvg.style.width = '100vw'; maskSvg.style.height = '100vh';
     maskSvg.style.overflow = 'hidden'; maskSvg.style.pointerEvents = 'none';
     var maskDefs = document.createElementNS(SVG, 'defs');
     var copyMask = document.createElementNS(SVG, 'mask');
     copyMask.setAttribute('id', 'depth-feather-copy-mask');
     copyMask.setAttribute('maskUnits', 'userSpaceOnUse');
     copyMask.setAttribute('maskContentUnits', 'userSpaceOnUse');
-    copyMask.setAttribute('mask-type', 'luminance');
+    copyMask.setAttribute('mask-type', 'alpha');
     copyMask.setAttribute('x', '0'); copyMask.setAttribute('y', '0');
     copyMask.setAttribute('width', '100%'); copyMask.setAttribute('height', '100%');
     var maskBase = document.createElementNS(SVG, 'rect');
@@ -957,7 +958,7 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
     document.body.insertBefore(maskSvg, document.body.firstChild);
     field.style.webkitMaskImage = 'url(#depth-feather-copy-mask)';
     field.style.maskImage = 'url(#depth-feather-copy-mask)';
-    field.style.maskMode = 'luminance';
+    field.style.maskMode = 'alpha';
 
     document.body.insertBefore(field, document.querySelector('main') || null);
 
@@ -996,7 +997,7 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
       while ((node = walker.nextNode())) {
         if (!node.nodeValue || !node.nodeValue.trim()) continue;
         var parent = node.parentElement;
-        if (!parent || parent.closest('script,style,svg,#depth-feather-field,[hidden],[aria-hidden="true"]')) continue;
+        if (!parent || parent.closest('script,style,svg,#depth-feather-field,[hidden]')) continue;
         var style = window.getComputedStyle(parent);
         if (style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) < .12) continue;
         var parentBox = parent.getBoundingClientRect();
@@ -1015,8 +1016,8 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
           line.bottom = Math.max(line.bottom, box.bottom);
         }
       }
-      var xPad = mobile ? 9 : 12;
-      var yPad = mobile ? 4 : 5;
+      var xPad = mobile ? 12 : 16;
+      var yPad = mobile ? 9 : 10;
       Object.keys(lines).forEach(function (key) {
         var line = lines[key];
         var left = clamp(line.left - xPad, 0, width);
@@ -1030,6 +1031,7 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
         hole.setAttribute('width', (right - left).toFixed(1));
         hole.setAttribute('height', (bottom - top).toFixed(1));
         hole.setAttribute('fill', 'black');
+        hole.setAttribute('fill-opacity', '0');
         copyMask.appendChild(hole);
       });
     }
@@ -1405,4 +1407,4 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
 })();
 </script>
 </body>
-    </html>
+  </html>
