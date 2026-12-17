@@ -1185,13 +1185,13 @@ img.feather-photo {
    One page-height field, built in motion.js from the feathers
    authored in the sections and inserted before <main>.
 
-   STACKING. The field is a positioned element at z-index 0, so it
-   paints above the sections' own backgrounds (in-flow boxes, painted
-   first) and below every lifted content block (z-index 1). That is
-   the only arrangement that puts feathers behind the copy on a page
-   whose sections have opaque backgrounds. Content is lifted per
-   section child rather than per .wrap, so a block added straight
-   into a section still lands above the feathers.
+   STACKING. The sections carry opaque backgrounds and are themselves
+   positioned with z-index auto, so they paint in tree order: anything
+   the field paints at z-index 0 ends up under them. The field therefore
+   sits at z-index 1, above every section background, and every block of
+   content is lifted to z-index 2. Content is lifted per section child
+   rather than per .wrap, so a block added straight into a section still
+   lands above the feathers.
    ============================================================ */
 
 .fall .feather { animation: none !important; }
@@ -1203,11 +1203,11 @@ img.feather-photo {
   overflow: hidden;
   pointer-events: none;
   perspective: 950px;
-  z-index: 0;
+  z-index: 1;
 }
 
 main section > *,
-.site-footer > * { position: relative; z-index: 1; }
+.site-footer > * { position: relative; z-index: 2; }
 
 #depth-feather-field .depth-feather {
   position: absolute;
