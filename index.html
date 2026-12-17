@@ -19,10 +19,10 @@
 <link rel="preload" href="assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/styles.css?v=26">
+<link rel="stylesheet" href="assets/styles.css?v=27">
 <style>
 .event-countdown { position: relative; isolation: isolate; margin-top: clamp(18px, 2.2vw, 26px); padding: 12px 0; color: #fff; }
-.event-countdown::before { content: ""; position: absolute; z-index: -1; inset: -32px -72px; background: radial-gradient(ellipse at center, rgba(0, 53, 122, 0.96) 0%, rgba(0, 53, 122, 0.92) 48%, rgba(0, 53, 122, 0.68) 68%, rgba(0, 53, 122, 0.28) 84%, rgba(0, 53, 122, 0) 100%); }
+.event-countdown::before { content: ""; position: absolute; z-index: -1; inset: -32px auto -32px; width: 100vw; left: calc(100% - 50vw); background: radial-gradient(ellipse at center, rgba(0, 53, 122, 0.96) 0%, rgba(0, 53, 122, 0.92) 48%, rgba(0, 53, 122, 0.68) 68%, rgba(0, 53, 122, 0.28) 84%, rgba(0, 53, 122, 0) 100%); pointer-events: none; }
 .event-countdown-label { margin: 0 0 8px; color: #fff; font-family: var(--head-font); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; }
 .event-countdown-values { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px clamp(12px, 1.8vw, 22px); color: #fff; font-family: var(--display); font-size: clamp(1.05rem, 0.85rem + 1.2vw, 1.55rem); line-height: 1.1; text-transform: uppercase; }
 .countdown-part { display: inline-flex; align-items: baseline; gap: 4px; }
@@ -33,7 +33,7 @@
 .venue-map-frame { display: block; width: 100%; height: clamp(250px, 38vw, 390px); border: 0; border-radius: 14px; background: #e8eff3; box-shadow: 0 10px 24px rgba(0, 53, 122, 0.12); }
 .venue-map-directions { margin: 10px 2px 0; text-align: right; font-family: var(--head-font); font-size: 0.92rem; font-weight: 700; }
 .venue-map-directions a { text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; }
-@media (max-width: 720px) { .event-countdown { text-align: center; } .event-countdown-values { justify-content: center; } .venue-map-frame { height: 260px; } }
+@media (max-width: 720px) { .event-countdown { text-align: center; } .event-countdown-values { justify-content: center; } .venue-map-frame { height: 260px; } .event-countdown::before { left: calc((100% - 100vw) / 2); } }
 </style>
   <script>
     /* Marks that JS is running so motion can start from a hidden state.
@@ -618,8 +618,8 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
   </div>
 </footer>
 
-<script src="assets/motion.js?v=26"></script>
-<script src="assets/rsvp.js?v=26"></script>
+<script src="assets/motion.js?v=27"></script>
+<script src="assets/rsvp.js?v=27"></script>
 <div class="project-gallery-lightbox" id="project-gallery" aria-hidden="true" hidden>
   <div class="project-gallery-scrim" data-gallery-close></div>
   <section class="project-gallery-dialog" role="dialog" aria-modal="true" aria-labelledby="project-gallery-title" tabindex="-1">
