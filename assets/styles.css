@@ -1260,3 +1260,8 @@ main#top, .site-footer { position: relative; z-index: 1; }
      75% { rotate: y 0deg; }
      100% { rotate: y -12deg; }
 }
+
+/* Float the shared stream above section colors but keep copy above the stream. */
+#depth-feather-field { z-index: 1 !important; }
+main#top, .site-footer { z-index: auto !important; }
+main#top .wrap, .site-footer > * { position: relative; z-index: 2; }
