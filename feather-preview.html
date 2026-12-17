@@ -276,13 +276,13 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
 <style id="feather-preview-overrides">
 /* Preview-only feather treatment. The page's content and layout keep v29 styling. */
 #depth-feather-field { -webkit-mask-image: linear-gradient(90deg,#000 0%,#000 3%,rgba(0,0,0,.75) 12%,rgba(0,0,0,.08) 31%,rgba(0,0,0,.08) 69%,rgba(0,0,0,.75) 88%,#000 97%); mask-image: linear-gradient(90deg,#000 0%,#000 3%,rgba(0,0,0,.75) 12%,rgba(0,0,0,.08) 31%,rgba(0,0,0,.08) 69%,rgba(0,0,0,.75) 88%,#000 97%); }
-#depth-feather-field .depth-feather { width: min(var(--depth-size, 68px), 68px) !important; }
+#depth-feather-field .depth-feather { width: min(var(--depth-size, 68px), 68px) !important; filter:none !important; }
 #depth-feather-field .feather-img { display:block; width:100%; height:auto; opacity:var(--art-opacity,.18); filter:none !important; }
 .fall { display:none !important; }
 #depth-feather-field .feather-photo { display:none !important; }
 @media(max-width:720px) {
   #depth-feather-field { -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 3%,rgba(0,0,0,.75) 13%,rgba(0,0,0,.06) 30%,rgba(0,0,0,.06) 70%,rgba(0,0,0,.75) 87%,#000 97%); mask-image:linear-gradient(90deg,#000 0%,#000 3%,rgba(0,0,0,.75) 13%,rgba(0,0,0,.06) 30%,rgba(0,0,0,.06) 70%,rgba(0,0,0,.75) 87%,#000 97%); }
-  #depth-feather-field .depth-feather { width:min(var(--depth-size, 56px), 56px) !important; }
+  #depth-feather-field .depth-feather { width:min(var(--depth-size, 56px), 56px) !important; filter:none !important; }
 }
 </style>
 </head>
@@ -807,16 +807,16 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
    the sections. It sits behind every block of copy (see the stacking note
    in styles.css), so the fall can run the length of the page.
 
-   Two groups, 26 nodes in all:
-   - six feathers loop through the hero view, so the effect is obvious on
+   Two groups, 20 nodes in all:
+   - five feathers loop through the hero view, so the effect is obvious on
      open and shows several depths at once;
-   - the other twenty come out of the S in the wordmark and fall the whole
+   - the other fifteen come out of the S in the wordmark and fall the whole
      page, small and soft at the start, big and sharp by the end. */
 (function () {
   'use strict';
 
-  var TOTAL = 20;       /* the field keeps about 26 feathers */
-  var HERO_COUNT = 5;   /* six of them live in the hero view */
+  var TOTAL = 20;       /* the field keeps about 20 feathers */
+  var HERO_COUNT = 5;   /* five of them live in the hero view */
 
   function px(value) { return value.toFixed(1) + 'px'; }
 
@@ -850,11 +850,11 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
       field.appendChild(f);
     });
 
-    /* the size ceiling is unchanged: 160px on a phone, 240px on a desktop */
+    /* the preview keeps feathers near their source size. */
     var HERO_SIZES = mobile ? [76, 72, 68, 64, 60, 56] : [96, 90, 84, 78, 72, 66];
-    var HERO_LEFT = [-0.07, 0.63, -0.09, 0.69, -0.05, 0.66];  /* fractions of page width */
+    var HERO_LEFT = mobile ? [0.02, 0.80, 0.04, 0.84, 0.06, 0.78] : [0.02, 0.94, 0.04, 0.93, 0.03, 0.89]; /* edge lanes */
     var PAGE_SIZES = mobile ? [76, 70, 64, 58, 52] : [94, 88, 82, 76, 70];
-    var PAGE_LANES = [0.02, 0.94, 0.5, 0.1, 0.78, 0.3, 0.6, 0.86, 0.2, 0.42];
+    var PAGE_LANES = mobile ? [0.02, 0.97, 0.04, 0.94, 0.07, 0.90, 0.03, 0.96, 0.09, 0.92] : [0.02, 0.97, 0.05, 0.94, 0.11, 0.89, 0.03, 0.96, 0.08, 0.92];
     var FAN = [0.35, 0.65, 0.88];
     var HERO_FAN = [0.72, 0.86, 0.96];   /* the hero feathers reach the edges early */
 
@@ -872,7 +872,7 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
       var sourceX = scrollX + lr.left + lr.width * 0.16;
       var sourceY = scrollY + lr.top + lr.height * 0.5;
       var margin = 12;
-      var widest = mobile ? 160 : 240;
+      var widest = mobile ? 72 : 88;
       var maxLeft = Math.max(margin, width - widest - margin);
 
       feathers.forEach(function (f, i) {
@@ -902,7 +902,7 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
           var n = i - HERO_COUNT;
           var lane = PAGE_LANES[n % PAGE_LANES.length];
           endLeft = Math.round(margin + lane * (maxLeft - margin));
-          /* a different cycle length for each of the twenty, phased n/20 of
+          /* a different cycle length for each of the fifteen, phased n/15 of
              the way through its own cycle: no two ever wrap on the same beat */
           var fall = 46 + n * 1.7;
           f.style.setProperty('--fall-duration', fall.toFixed(2) + 's');
@@ -1221,4 +1221,4 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
 })();
 </script>
 </body>
-</html>
+                                     </html>
