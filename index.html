@@ -737,6 +737,22 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
             <p class="field-error" id="rsvp-phone-error" hidden></p>
           </div>
 
+          <div class="field">
+            <label for="rsvp-family">Family members coming with you</label>
+            <input id="rsvp-family" name="familyMembers" type="number" inputmode="numeric" min="0" step="1" value="0" required
+                   aria-describedby="rsvp-family-help rsvp-family-error" aria-required="true">
+            <p class="field-help" id="rsvp-family-help">Enter the number of family members coming with you, not including yourself. Enter 0 if none.</p>
+            <p class="field-error" id="rsvp-family-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="rsvp-other-guests">Other guests coming with you</label>
+            <input id="rsvp-other-guests" name="otherGuests" type="number" inputmode="numeric" min="0" step="1" value="0" required
+                   aria-describedby="rsvp-other-guests-help rsvp-other-guests-error" aria-required="true">
+            <p class="field-help" id="rsvp-other-guests-help">Enter the number of other guests, not including yourself or the family members above. Enter 0 if none.</p>
+            <p class="field-error" id="rsvp-other-guests-error" hidden></p>
+          </div>
+
           <button class="btn btn-block" type="submit" id="rsvp-submit">Send my RSVP</button>
 
           <p class="form-status" id="rsvp-status" role="status" aria-live="polite"></p>
@@ -790,7 +806,7 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
 
 <script src="assets/motion.js?v=29"></script>
 <script src="assets/feather-layer.js?v=1"></script>
-<script src="assets/rsvp.js?v=29"></script>
+<script src="assets/rsvp.js?v=31"></script>
 <div class="project-gallery-lightbox venue-map-stage" id="venue-map-stage" aria-hidden="true" hidden>
   <div class="project-gallery-scrim" data-venue-map-close></div>
   <section class="project-gallery-dialog venue-map-dialog" role="dialog" aria-modal="true" aria-labelledby="venue-map-stage-title" tabindex="-1">
