@@ -18,6 +18,8 @@
 
        { "name": "Aditya Nayak",
          "phone": "+919876543210",
+         "familyMembers": 3,
+         "otherGuests": 0,
          "submittedAt": "2026-12-17T01:40:00.000Z",
          "page": "https://shapersfestival.example/" }
 
@@ -31,7 +33,7 @@
 
   /**
    * Send one RSVP. Resolves when the backend has it, rejects otherwise.
-   * @param {{name: string, phone: string}} payload
+   * @param {{name: string, phone: string, familyMembers: number, otherGuests: number}} payload
    * @returns {Promise<void>}
    */
   function submitRSVP(payload) {
@@ -44,6 +46,8 @@
       body: JSON.stringify({
         name: payload.name,
         phone: payload.phone,
+        familyMembers: payload.familyMembers,
+        otherGuests: payload.otherGuests,
         submittedAt: new Date().toISOString(),
         page: window.location.href
       })
@@ -105,6 +109,18 @@
   }
 
 
+  function validateGuestCount(raw) {
+    var value = String(raw == null ? '' : raw).trim();
+    if (!value) {
+      return { ok: false, value: '', message: 'Enter 0 if there are none.' };
+    }
+    var count = Number(value);
+    if (!Number.isSafeInteger(count) || count < 0) {
+      return { ok: false, value: '', message: 'Enter a whole number of 0 or more.' };
+    }
+    return { ok: true, value: count, message: '' };
+  }
+
   /* ------------------------------- the UI ------------------------------- */
 
   var form = document.getElementById('rsvp-form');
@@ -112,10 +128,16 @@
 
   var nameInput = document.getElementById('rsvp-name');
   var phoneInput = document.getElementById('rsvp-phone');
+  var familyInput = document.getElementById('rsvp-family');
+  var otherGuestsInput = document.getElementById('rsvp-other-guests');
   var nameField = nameInput.closest('.field');
   var phoneField = phoneInput.closest('.field');
+  var familyField = familyInput.closest('.field');
+  var otherGuestsField = otherGuestsInput.closest('.field');
   var nameError = document.getElementById('rsvp-name-error');
   var phoneError = document.getElementById('rsvp-phone-error');
+  var familyError = document.getElementById('rsvp-family-error');
+  var otherGuestsError = document.getElementById('rsvp-other-guests-error');
   var status = document.getElementById('rsvp-status');
   var submit = document.getElementById('rsvp-submit');
   var done = document.getElementById('rsvp-done');
@@ -171,7 +193,9 @@
   }
 
   [ [nameInput, nameField, nameError, validateName],
-    [phoneInput, phoneField, phoneError, validatePhone] ].forEach(function (row) {
+    [phoneInput, phoneField, phoneError, validatePhone],
+    [familyInput, familyField, familyError, validateGuestCount],
+    [otherGuestsInput, otherGuestsField, otherGuestsError, validateGuestCount] ].forEach(function (row) {
     var input = row[0], field = row[1], errorEl = row[2], validate = row[3];
     input.addEventListener('input', function () {
       if (field.classList.contains('has-error')) {
@@ -190,20 +214,24 @@
 
     var name = validateName(nameInput.value);
     var phone = validatePhone(phoneInput.value);
+    var familyMembers = validateGuestCount(familyInput.value);
+    var otherGuests = validateGuestCount(otherGuestsInput.value);
 
     setError(nameField, nameError, nameInput, name.message);
     setError(phoneField, phoneError, phoneInput, phone.message);
+    setError(familyField, familyError, familyInput, familyMembers.message);
+    setError(otherGuestsField, otherGuestsError, otherGuestsInput, otherGuests.message);
     setStatus('', false);
 
-    if (!name.ok || !phone.ok) {
-      (name.ok ? phoneInput : nameInput).focus();
+    if (!name.ok || !phone.ok || !familyMembers.ok || !otherGuests.ok) {
+      (name.ok ? (phone.ok ? (familyMembers.ok ? otherGuestsInput : familyInput) : phoneInput) : nameInput).focus();
       return;
     }
 
     submit.disabled = true;
     submit.textContent = 'Sending…';
 
-    submitRSVP({ name: name.value, phone: phone.value })
+    submitRSVP({ name: name.value, phone: phone.value, familyMembers: familyMembers.value, otherGuests: otherGuests.value })
       .then(function () {
         showDone(name.value);
       })
