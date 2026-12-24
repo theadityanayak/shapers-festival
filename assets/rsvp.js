@@ -8,6 +8,10 @@
    and nothing fakes a successful submission: while RSVP_ENDPOINT is empty
    the form tells the visitor that RSVPs are not being collected yet and
    points them at the hub's email instead.
+
+   Phone is the identity. The number is normalised before it is sent, and the
+   backend refuses a number that is already on the list; the form then says
+   the visitor is already registered instead of showing a fresh success.
    ========================================================================= */
 (function () {
   'use strict';
@@ -23,8 +27,10 @@
          "submittedAt": "2026-12-17T01:40:00.000Z",
          "page": "https://shapersfestival.example/" }
 
-     Any 2xx counts as saved. Anything else (or a network failure) is shown
-     to the visitor as a retry message. Works with a serverless function,
+     Any 2xx counts as saved. A 2xx whose JSON body carries
+     {"duplicate": true} means the number is already on the list, and the
+     visitor is told that. Anything else (or a network failure) is shown to
+     the visitor as a retry message. Works with a serverless function,
      a form service such as Formspree, or a Google Apps Script web app.
      ===================================================================== */
   var RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycby3Z-Ky8g5Kf2wdEplGy_C6P7bjl0GWdBdv8FhxJUWp2-XB_NgYc5ic6fEJEW38jviGhA/exec';
@@ -33,8 +39,9 @@
 
   /**
    * Send one RSVP. Resolves when the backend has it, rejects otherwise.
+   * Rejects with code ALREADY_REGISTERED when the number is already on the list.
    * @param {{name: string, phone: string, familyMembers: number, otherGuests: number}} payload
-   * @returns {Promise<void>}
+   * @returns {Promise<object|null>}
    */
   function submitRSVP(payload) {
     if (!RSVP_ENDPOINT) {
@@ -55,6 +62,20 @@
       if (!res.ok) {
         throw new Error('HTTP ' + res.status);
       }
+      return res.text().then(function (body) {
+        var data = null;
+        try {
+          data = body ? JSON.parse(body) : null;
+        } catch (err) {
+          data = null;
+        }
+        if (data && (data.duplicate === true || data.alreadyRegistered === true)) {
+          var duplicate = new Error('ALREADY_REGISTERED');
+          duplicate.code = 'ALREADY_REGISTERED';
+          throw duplicate;
+        }
+        return data;
+      });
     });
   }
   /* =================== END BACKEND WIRING POINT ========================= */
@@ -64,6 +85,26 @@
 
   var NAME_MIN = 2;
   var NAME_MAX = 80;
+
+  /**
+   * One canonical form for a phone number, the same rule the backend applies:
+   * "+91 98765 43210", "09876543210" and "9876543210" all become
+   * "+919876543210". A 10-digit number is an Indian mobile; anything else
+   * keeps its country code. Returns '' when there is no usable number.
+   */
+  function normalisePhone(raw) {
+    var typed = String(raw == null ? '' : raw).trim();
+    if (!typed) return '';
+    var digits = typed.replace(/\D/g, '').replace(/^0+/, '');
+    if (!digits) return '';
+    if (digits.length > 10 && digits.slice(0, 2) === '91') {
+      var rest = digits.slice(2).replace(/^0+/, '');
+      if (rest.length === 10) digits = rest;
+    }
+    if (digits.length === 10) return '+91' + digits;
+    if (digits.length >= 8 && digits.length <= 15) return '+' + digits;
+    return '';
+  }
 
   function validateName(raw) {
     var value = String(raw || '').replace(/\s+/g, ' ').trim();
@@ -90,16 +131,9 @@
     if (/[^\d+\s().-]/.test(typed)) {
       return { ok: false, value: '', message: 'Use digits only, with an optional + for the country code.' };
     }
-    var digits = typed.replace(/[^\d+]/g, '');
-
-    // +91 / 91 / 0 prefix, then a 10-digit Indian mobile number
-    var local = digits.replace(/^\+?91/, '').replace(/^0/, '');
-    if (/^[6-9]\d{9}$/.test(local)) {
-      return { ok: true, value: '+91' + local, message: '' };
-    }
-    // any other country, given with a +country code
-    if (/^\+\d{8,15}$/.test(digits)) {
-      return { ok: true, value: digits, message: '' };
+    var value = normalisePhone(typed);
+    if (value) {
+      return { ok: true, value: value, message: '' };
     }
     return {
       ok: false,
@@ -183,10 +217,15 @@
     return frag;
   }
 
-  function showDone(name) {
+  function showDone(name, alreadyRegistered) {
     var first = name.split(' ')[0];
-    doneTitle.textContent = "You're on the list, " + first + '.';
-    doneBody.textContent = "We'll be in touch before 29 December. See you at Govt ITI Bhubaneswar.";
+    if (alreadyRegistered) {
+      doneTitle.textContent = "You're already on the list, " + first + '.';
+      doneBody.textContent = 'This number is already registered for the Shapers Festival, so there is nothing more to do. See you at Govt ITI Bhubaneswar on 29 December.';
+    } else {
+      doneTitle.textContent = "You're on the list, " + first + '.';
+      doneBody.textContent = "We'll be in touch before 29 December. See you at Govt ITI Bhubaneswar.";
+    }
     form.hidden = true;
     done.hidden = false;
     done.focus();
@@ -233,9 +272,13 @@
 
     submitRSVP({ name: name.value, phone: phone.value, familyMembers: familyMembers.value, otherGuests: otherGuests.value })
       .then(function () {
-        showDone(name.value);
+        showDone(name.value, false);
       })
       .catch(function (error) {
+        if (error && error.code === 'ALREADY_REGISTERED') {
+          showDone(name.value, true);
+          return;
+        }
         submit.disabled = false;
         submit.textContent = 'Send my RSVP';
         if (error && error.message === 'NO_ENDPOINT') {
