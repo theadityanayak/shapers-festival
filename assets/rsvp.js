@@ -22,6 +22,7 @@
 
        { "name": "Aditya Nayak",
          "phone": "+919876543210",
+         "email": "aditya@example.com",
          "familyMembers": 3,
          "otherGuests": 0,
          "submittedAt": "2026-12-17T01:40:00.000Z",
@@ -40,7 +41,7 @@
   /**
    * Send one RSVP. Resolves when the backend has it, rejects otherwise.
    * Rejects with code ALREADY_REGISTERED when the number is already on the list.
-   * @param {{name: string, phone: string, familyMembers: number, otherGuests: number}} payload
+   * @param {{name: string, phone: string, email: string, familyMembers: number, otherGuests: number}} payload
    * @returns {Promise<object|null>}
    */
   function submitRSVP(payload) {
@@ -53,6 +54,7 @@
       body: JSON.stringify({
         name: payload.name,
         phone: payload.phone,
+        email: payload.email,
         familyMembers: payload.familyMembers,
         otherGuests: payload.otherGuests,
         submittedAt: new Date().toISOString(),
@@ -85,6 +87,7 @@
 
   var NAME_MIN = 2;
   var NAME_MAX = 80;
+  var EMAIL_MAX = 254;
 
   /**
    * One canonical form for a phone number, the same rule the backend applies:
@@ -104,6 +107,21 @@
     if (digits.length === 10) return '+91' + digits;
     if (digits.length >= 8 && digits.length <= 15) return '+' + digits;
     return '';
+  }
+
+  /**
+   * Trimmed email address with a lower-case domain, or '' when it is not a
+   * usable address. Same rule the backend applies.
+   */
+  function normaliseEmail(raw) {
+    var value = String(raw == null ? '' : raw).trim();
+    if (!value) return '';
+    var angled = value.match(/<([^<>]+)>/);
+    if (angled) value = angled[1].trim();
+    if (value.length > EMAIL_MAX) return '';
+    if (!/^[A-Za-z0-9._%+'\-]+@[A-Za-z0-9\-]+(\.[A-Za-z0-9\-]+)+$/.test(value)) return '';
+    var at = value.lastIndexOf('@');
+    return value.slice(0, at) + '@' + value.slice(at + 1).toLowerCase();
   }
 
   function validateName(raw) {
@@ -142,6 +160,25 @@
     };
   }
 
+  function validateEmail(raw) {
+    var typed = String(raw || '').trim();
+    if (!typed) {
+      return { ok: false, value: '', message: 'Please enter your email address.' };
+    }
+    if (typed.length > EMAIL_MAX) {
+      return { ok: false, value: '', message: 'That email is too long. Please check it.' };
+    }
+    var value = normaliseEmail(typed);
+    if (value) {
+      return { ok: true, value: value, message: '' };
+    }
+    return {
+      ok: false,
+      value: '',
+      message: 'That does not look like an email address. Please check it, like name@example.com.'
+    };
+  }
+
 
   function validateGuestCount(raw) {
     var value = String(raw == null ? '' : raw).trim();
@@ -162,14 +199,17 @@
 
   var nameInput = document.getElementById('rsvp-name');
   var phoneInput = document.getElementById('rsvp-phone');
+  var emailInput = document.getElementById('rsvp-email');
   var familyInput = document.getElementById('rsvp-family');
   var otherGuestsInput = document.getElementById('rsvp-other-guests');
   var nameField = nameInput.closest('.field');
   var phoneField = phoneInput.closest('.field');
+  var emailField = emailInput.closest('.field');
   var familyField = familyInput.closest('.field');
   var otherGuestsField = otherGuestsInput.closest('.field');
   var nameError = document.getElementById('rsvp-name-error');
   var phoneError = document.getElementById('rsvp-phone-error');
+  var emailError = document.getElementById('rsvp-email-error');
   var familyError = document.getElementById('rsvp-family-error');
   var otherGuestsError = document.getElementById('rsvp-other-guests-error');
   var status = document.getElementById('rsvp-status');
@@ -233,6 +273,7 @@
 
   [ [nameInput, nameField, nameError, validateName],
     [phoneInput, phoneField, phoneError, validatePhone],
+    [emailInput, emailField, emailError, validateEmail],
     [familyInput, familyField, familyError, validateGuestCount],
     [otherGuestsInput, otherGuestsField, otherGuestsError, validateGuestCount] ].forEach(function (row) {
     var input = row[0], field = row[1], errorEl = row[2], validate = row[3];
@@ -253,24 +294,40 @@
 
     var name = validateName(nameInput.value);
     var phone = validatePhone(phoneInput.value);
+    var email = validateEmail(emailInput.value);
     var familyMembers = validateGuestCount(familyInput.value);
     var otherGuests = validateGuestCount(otherGuestsInput.value);
 
     setError(nameField, nameError, nameInput, name.message);
     setError(phoneField, phoneError, phoneInput, phone.message);
+    setError(emailField, emailError, emailInput, email.message);
     setError(familyField, familyError, familyInput, familyMembers.message);
     setError(otherGuestsField, otherGuestsError, otherGuestsInput, otherGuests.message);
     setStatus('', false);
 
-    if (!name.ok || !phone.ok || !familyMembers.ok || !otherGuests.ok) {
-      (name.ok ? (phone.ok ? (familyMembers.ok ? otherGuestsInput : familyInput) : phoneInput) : nameInput).focus();
+    var firstBad = [
+      [name, nameInput],
+      [phone, phoneInput],
+      [email, emailInput],
+      [familyMembers, familyInput],
+      [otherGuests, otherGuestsInput]
+    ].filter(function (pair) { return !pair[0].ok; })[0];
+
+    if (firstBad) {
+      firstBad[1].focus();
       return;
     }
 
     submit.disabled = true;
     submit.textContent = 'Sending…';
 
-    submitRSVP({ name: name.value, phone: phone.value, familyMembers: familyMembers.value, otherGuests: otherGuests.value })
+    submitRSVP({
+      name: name.value,
+      phone: phone.value,
+      email: email.value,
+      familyMembers: familyMembers.value,
+      otherGuests: otherGuests.value
+    })
       .then(function () {
         showDone(name.value, false);
       })
