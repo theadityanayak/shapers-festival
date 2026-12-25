@@ -731,10 +731,19 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
           <div class="field">
             <label for="rsvp-phone">Phone number</label>
             <input id="rsvp-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
-                   enterkeyhint="send" maxlength="20" placeholder="+91 98765 43210" required
+                   enterkeyhint="next" maxlength="20" placeholder="+91 98765 43210" required
                    aria-describedby="rsvp-phone-help rsvp-phone-error" aria-required="true">
             <p class="field-help" id="rsvp-phone-help">We'll only use it to contact you about the festival.</p>
             <p class="field-error" id="rsvp-phone-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="rsvp-email">Email</label>
+            <input id="rsvp-email" name="email" type="email" autocomplete="email" enterkeyhint="send"
+                   maxlength="254" placeholder="name@example.com" required
+                   aria-describedby="rsvp-email-help rsvp-email-error" aria-required="true">
+            <p class="field-help" id="rsvp-email-help">We'll only use it to send you updates about the festival.</p>
+            <p class="field-error" id="rsvp-email-error" hidden></p>
           </div>
 
           <div class="field">
@@ -806,7 +815,7 @@ body.project-gallery-open { overflow: hidden; overscroll-behavior: none; }
 
 <script src="assets/motion.js?v=29"></script>
 <script src="assets/feather-layer.js?v=1"></script>
-<script src="assets/rsvp.js?v=32"></script>
+<script src="assets/rsvp.js?v=33"></script>
 <div class="project-gallery-lightbox venue-map-stage" id="venue-map-stage" aria-hidden="true" hidden>
   <div class="project-gallery-scrim" data-venue-map-close></div>
   <section class="project-gallery-dialog venue-map-dialog" role="dialog" aria-modal="true" aria-labelledby="venue-map-stage-title" tabindex="-1">
