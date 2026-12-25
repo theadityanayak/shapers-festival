@@ -4,7 +4,7 @@ Plain operating notes for the live page and the sheet behind it. No history, jus
 
 - Live page: https://theadityanayak.github.io/shapers-festival/
 - Repo: https://github.com/theadityanayak/shapers-festival (GitHub Pages, branch `main`, site is the repo root)
-- Sheet: "Shapers Festival RSVPs", tab `RSVPs`, in the Google account `adityanayak200447@gmail.com`. Monalisha Dash has view access. Find it with `tools google-sheets list-spreadsheets --query Shapers` or in Drive.
+- Sheet: "Shapers Festival RSVPs", tab `RSVPs`, in the Google account `adityanayak200447@gmail.com`. Monalisha Dash has view access. Find it in Drive by that name.
 
 ## Files
 
